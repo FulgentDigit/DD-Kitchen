@@ -28,18 +28,19 @@ import java.util.concurrent.Executors;
 
 public class MenuActivity extends AppCompatActivity {
 
+    // DD Kitchen now uses the existing IyaAdam Kitchen menu API
     private static final String MENU_API =
             "https://iyaadam.uhd.com.ng/api/menu.php";
 
     // DD Kitchen WhatsApp number
     private static final String WHATSAPP_NUMBER =
-            "2349137282177";
+            "2349078917130";
 
     private static final String RESTAURANT_NAME =
             "DD Kitchen";
 
     private static final String RESTAURANT_ADDRESS =
-            "Ibadan Road, Ijebu Ode, Ogun State, Nigeria";
+            "Off Olisa Road, Ijebu Ode, Ogun State, Nigeria";
 
     private RecyclerView menuRecycler;
     private TextView restaurantName;
@@ -65,7 +66,10 @@ public class MenuActivity extends AppCompatActivity {
         setupButtons();
         updateBranding();
 
+        // Display fallback dishes immediately.
         loadLocalMenu();
+
+        // Replace fallback dishes with live API menu when available.
         loadMenuFromServer();
     }
 
@@ -111,6 +115,7 @@ public class MenuActivity extends AppCompatActivity {
                 this,
                 displayedDishes,
                 new DishAdapter.OnDishClickListener() {
+
                     @Override
                     public void onDishClick(Dish dish) {
                         Toast.makeText(
@@ -137,6 +142,7 @@ public class MenuActivity extends AppCompatActivity {
     }
 
     private void setupButtons() {
+
         View backBtn = findViewById(R.id.back_btn);
 
         if (backBtn != null) {
@@ -153,21 +159,20 @@ public class MenuActivity extends AppCompatActivity {
         View customOrder = findViewById(R.id.custom_order_btn);
 
         if (customOrder != null) {
-            customOrder.setOnClickListener(v ->
-                    startActivity(
-                            new Intent(
-                                    MenuActivity.this,
-                                    CustomOrderActivity.class
-                            )
-                    )
-            );
+            customOrder.setOnClickListener(v -> {
+                Intent intent = new Intent(
+                        MenuActivity.this,
+                        CustomOrderActivity.class
+                );
+
+                startActivity(intent);
+            });
         }
 
         if (whatsappButton != null) {
             whatsappButton.setOnClickListener(v ->
                     openWhatsApp(
-                            "Hello DD Kitchen! " +
-                            "I would like to make an order."
+                            "Hello DD Kitchen! I would like to make an order."
                     )
             );
         }
@@ -263,30 +268,41 @@ public class MenuActivity extends AppCompatActivity {
 
     private void loadMenuFromServer() {
         executor.execute(() -> {
+
             HttpURLConnection connection = null;
 
             try {
                 URL url = new URL(MENU_API);
 
-                connection = (HttpURLConnection) url.openConnection();
-                connection.setRequestMethod("GET");
-                connection.setConnectTimeout(10000);
-                connection.setReadTimeout(10000);
+                connection = (HttpURLConnection)
+                        url.openConnection();
 
-                int responseCode = connection.getResponseCode();
+                connection.setRequestMethod("GET");
+                connection.setConnectTimeout(15000);
+                connection.setReadTimeout(15000);
+                connection.setRequestProperty(
+                        "Accept",
+                        "application/json"
+                );
+
+                int responseCode =
+                        connection.getResponseCode();
 
                 if (responseCode != HttpURLConnection.HTTP_OK) {
                     return;
                 }
 
-                StringBuilder response = new StringBuilder();
+                StringBuilder response =
+                        new StringBuilder();
 
-                try (BufferedReader reader = new BufferedReader(
-                        new InputStreamReader(
-                                connection.getInputStream(),
-                                StandardCharsets.UTF_8
-                        )
-                )) {
+                try (BufferedReader reader =
+                             new BufferedReader(
+                                     new InputStreamReader(
+                                             connection.getInputStream(),
+                                             StandardCharsets.UTF_8
+                                     )
+                             )) {
+
                     String line;
 
                     while ((line = reader.readLine()) != null) {
@@ -301,42 +317,60 @@ public class MenuActivity extends AppCompatActivity {
                     return;
                 }
 
-                JSONArray items = root.optJSONArray("items");
+                JSONArray items =
+                        root.optJSONArray("items");
 
                 if (items == null || items.length() == 0) {
                     return;
                 }
 
-                List<Dish> serverDishes = new ArrayList<>();
+                List<Dish> serverDishes =
+                        new ArrayList<>();
 
                 for (int i = 0; i < items.length(); i++) {
-                    JSONObject item = items.getJSONObject(i);
+
+                    JSONObject item =
+                            items.optJSONObject(i);
+
+                    if (item == null) {
+                        continue;
+                    }
 
                     String dishId = item.optString(
                             "dish_id",
-                            item.optString("id", String.valueOf(i))
+                            item.optString(
+                                    "id",
+                                    String.valueOf(i)
+                            )
                     );
 
-                    String name = item.optString("name", "Dish");
+                    String name =
+                            item.optString("name", "Dish");
+
                     String description =
                             item.optString("description", "");
 
-                    int price = (int) item.optDouble("price", 0);
+                    int price = (int) item.optDouble(
+                            "price",
+                            0
+                    );
 
                     String imageUrl =
                             item.optString("image_url", "");
 
-                    double rating = item.optDouble("rating", 4.8);
+                    double rating =
+                            item.optDouble("rating", 4.8);
 
                     int reviewCount =
                             item.optInt("review_count", 0);
 
-                    int prepTime = item.optInt("prep_time", 30);
+                    int prepTime =
+                            item.optInt("prep_time", 30);
 
                     boolean available =
                             item.optInt("available", 1) == 1;
 
-                    if (!available) {
+                    if (!available || price <= 0) {
                         continue;
                     }
 
@@ -353,28 +387,33 @@ public class MenuActivity extends AppCompatActivity {
                     ));
                 }
 
+                if (serverDishes.isEmpty()) {
+                    return;
+                }
+
                 runOnUiThread(() -> {
-                    if (!serverDishes.isEmpty()
-                            && adapter != null) {
 
-                        allDishes.clear();
-                        allDishes.addAll(serverDishes);
+                    if (adapter == null) {
+                        return;
+                    }
 
-                        displayedDishes.clear();
-                        displayedDishes.addAll(serverDishes);
+                    allDishes.clear();
+                    allDishes.addAll(serverDishes);
 
-                        adapter.notifyDataSetChanged();
+                    displayedDishes.clear();
+                    displayedDishes.addAll(serverDishes);
 
-                        if (menuStatus != null) {
-                            menuStatus.setText(
-                                    "Freshly prepared. Made with love."
-                            );
-                        }
+                    adapter.notifyDataSetChanged();
+
+                    if (menuStatus != null) {
+                        menuStatus.setText(
+                                "Explore our freshly prepared menu."
+                        );
                     }
                 });
 
             } catch (Exception ignored) {
-                // Keep the local menu available if the server is unreachable.
+                // The local fallback menu remains available.
             } finally {
                 if (connection != null) {
                     connection.disconnect();
@@ -384,6 +423,7 @@ public class MenuActivity extends AppCompatActivity {
     }
 
     private void showCategory(String category) {
+
         if (adapter == null) {
             return;
         }
@@ -392,9 +432,13 @@ public class MenuActivity extends AppCompatActivity {
 
         if (category == null
                 || category.equalsIgnoreCase("All")) {
+
             displayedDishes.addAll(allDishes);
+
         } else {
+
             for (Dish dish : allDishes) {
+
                 if (matchesCategory(dish, category)) {
                     displayedDishes.add(dish);
                 }
@@ -416,20 +460,27 @@ public class MenuActivity extends AppCompatActivity {
             Dish dish,
             String category
     ) {
+
         String name = dish.name == null
                 ? ""
                 : dish.name.toLowerCase(Locale.ROOT);
 
-        String search = category.toLowerCase(Locale.ROOT);
+        String search =
+                category.toLowerCase(Locale.ROOT);
 
         switch (search) {
+
             case "african":
                 return name.contains("fufu")
                         || name.contains("ewedu")
                         || name.contains("pounded")
                         || name.contains("jollof")
                         || name.contains("suya")
-                        || name.contains("pepper soup");
+                        || name.contains("pepper soup")
+                        || name.contains("amala")
+                        || name.contains("eba")
+                        || name.contains("ofada")
+                        || name.contains("swallow");
 
             case "rice":
                 return name.contains("rice");
@@ -441,6 +492,9 @@ public class MenuActivity extends AppCompatActivity {
             case "grills":
                 return name.contains("grill")
                         || name.contains("suya")
+                        || name.contains("roast")
+                        || name.contains("barbecue")
+                        || name.contains("bbq")
                         || name.contains("chicken");
 
             case "continental":
@@ -449,7 +503,11 @@ public class MenuActivity extends AppCompatActivity {
                         && !name.contains("pounded")
                         && !name.contains("suya")
                         && !name.contains("jollof")
-                        && !name.contains("pepper soup");
+                        && !name.contains("pepper soup")
+                        && !name.contains("amala")
+                        && !name.contains("eba")
+                        && !name.contains("ofada")
+                        && !name.contains("swallow");
 
             default:
                 return true;
@@ -457,6 +515,7 @@ public class MenuActivity extends AppCompatActivity {
     }
 
     private void openWhatsApp(String message) {
+
         String url = "https://wa.me/"
                 + WHATSAPP_NUMBER
                 + "?text="
@@ -471,6 +530,7 @@ public class MenuActivity extends AppCompatActivity {
             startActivity(intent);
 
         } catch (Exception e) {
+
             Toast.makeText(
                     this,
                     "Unable to open WhatsApp. Please try again.",
