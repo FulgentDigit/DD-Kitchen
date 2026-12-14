@@ -22,7 +22,7 @@ android:background="#111111">
     android:textSize="62sp"
     android:background="#25211A"
     android:elevation="8dp"
-    android:contentDescription="Chicken and Co. restaurant logo" />
+    android:contentDescription="DD Kitchen restaurant logo" />
 
 <!-- Restaurant name -->
 <TextView
@@ -30,7 +30,7 @@ android:background="#111111">
     android:layout_height="wrap_content"
     android:layout_marginTop="26dp"
     android:gravity="center"
-    android:text="Chicken and Co."
+    android:text="DD Kitchen"
     android:textColor="#F4B942"
     android:textSize="30sp"
     android:textStyle="bold"

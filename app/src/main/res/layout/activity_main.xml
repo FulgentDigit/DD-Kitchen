@@ -43,7 +43,7 @@ android:background="#F6F3EA">
                     android:layout_height="68dp"
                     android:src="@drawable/ic_logo"
                     android:scaleType="fitCenter"
-                    android:contentDescription="Chicken and Co. logo" />
+                    android:contentDescription="DD Kitchen logo" />
 
                 <LinearLayout
                     android:layout_width="0dp"
@@ -67,7 +67,7 @@ android:background="#F6F3EA">
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="5dp"
-                        android:text="CHICKEN &amp; CO."
+                        android:text="DD KITCHEN"
                         android:textColor="#FFFFFF"
                         android:textSize="23sp"
                         android:textStyle="bold"
@@ -521,7 +521,7 @@ android:background="#F6F3EA">
                 android:layout_height="wrap_content"
                 android:layout_marginTop="9dp"
                 android:gravity="center"
-                android:text="Bring a little happiness to your table with a delicious meal from Chicken &amp; Co."
+                android:text="Bring a little happiness to your table with a delicious meal from DD Kitchen"
                 android:textColor="#FFFFFF"
                 android:textSize="14sp"
                 android:lineSpacingExtra="4dp" />
@@ -554,7 +554,7 @@ android:background="#F6F3EA">
                 android:layout_height="55dp"
                 android:src="@drawable/ic_logo"
                 android:scaleType="fitCenter"
-                android:contentDescription="Chicken and Co. logo" />
+                android:contentDescription="DD Kitchen logo" />
 
             <TextView
                 android:layout_width="match_parent"

@@ -158,14 +158,14 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="🏪 About IyaAdam Kitchen"
+                    android:text="🏪 About DD Kitchen"
                     android:textSize="16sp"
                     android:textStyle="bold"
                     android:textColor="@color/header_green" />
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="For Delicious Food Experience: Visit IyaAdam Kitchen @ Awokoya, Ijebu Ode. We deliver authentic Nigerian cuisine with premium ingredients, prepared fresh daily for your satisfaction."
+                    android:text="For Delicious Food Experience: Visit DD Kitchen @ Awokoya, Ijebu Ode. We deliver authentic Nigerian cuisine with premium ingredients, prepared fresh daily for your satisfaction."
                     android:textSize="13sp"
                     android:textColor="@color/header_green"
                     android:layout_marginTop="8dp" />

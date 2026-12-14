@@ -58,7 +58,7 @@ android:elevation="5dp">
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="CHICKEN &amp; CO. SPECIAL"
+            android:text="DD KITCHEN SPECIAL"
             android:textColor="#F4B942"
             android:textSize="8sp"
             android:textStyle="bold"
