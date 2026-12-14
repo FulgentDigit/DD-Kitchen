@@ -1,23 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
-
-<ScrollView
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#002D21">
+    android:background="#F5F7F2"
+    android:fillViewport="true">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="vertical">
+        android:orientation="vertical"
+        android:paddingBottom="28dp">
 
         <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="70dp"
+            android:layout_height="76dp"
+            android:orientation="horizontal"
             android:gravity="center_vertical"
-            android:paddingStart="15dp"
-            android:paddingEnd="15dp"
-            android:background="#003B2C">
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp"
+            android:background="#06452F">
 
             <ImageButton
                 android:id="@+id/back_btn"
@@ -32,11 +33,18 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:text="My Profile"
+                android:text="MY ACCOUNT"
                 android:textColor="#FFFFFF"
-                android:textSize="23sp"
+                android:textSize="21sp"
                 android:textStyle="bold"
                 android:gravity="center"/>
+
+            <ImageView
+                android:layout_width="38dp"
+                android:layout_height="38dp"
+                android:src="@drawable/logo"
+                android:scaleType="fitCenter"
+                android:contentDescription="DD Kitchen logo"/>
 
         </LinearLayout>
 
@@ -44,62 +52,190 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_margin="18dp"
+            android:padding="22dp"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:background="#06452F"
+            android:elevation="4dp">
+
+            <ImageView
+                android:layout_width="82dp"
+                android:layout_height="82dp"
+                android:src="@drawable/logo"
+                android:scaleType="fitCenter"
+                android:contentDescription="DD Kitchen"/>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="Welcome to DD Kitchen"
+                android:textColor="#FFFFFF"
+                android:textSize="23sp"
+                android:textStyle="bold"
+                android:gravity="center"/>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="Your food, your details, your convenience."
+                android:textColor="#D9EBDD"
+                android:textSize="14sp"
+                android:gravity="center"/>
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="18dp"
+            android:layout_marginEnd="18dp"
             android:padding="20dp"
             android:orientation="vertical"
             android:background="#FFFFFF"
-            android:elevation="5dp">
+            android:elevation="3dp">
 
             <TextView
-                android:text="Your Details"
-                android:textColor="#003B2C"
-                android:textSize="22sp"
-                android:textStyle="bold"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"/>
+                android:layout_height="wrap_content"
+                android:text="PERSONAL INFORMATION"
+                android:textColor="#06452F"
+                android:textSize="17sp"
+                android:textStyle="bold"/>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="Keep your contact and delivery details up to date."
+                android:textColor="#777777"
+                android:textSize="13sp"/>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:text="FULL NAME"
+                android:textColor="#06452F"
+                android:textStyle="bold"
+                android:textSize="12sp"/>
 
             <EditText
                 android:id="@+id/name_input"
                 android:layout_width="match_parent"
-                android:layout_height="55dp"
-                android:layout_marginTop="18dp"
-                android:hint="Full name"
-                android:inputType="textPersonName"/>
+                android:layout_height="54dp"
+                android:layout_marginTop="6dp"
+                android:padding="12dp"
+                android:hint="Enter your full name"
+                android:singleLine="true"
+                android:inputType="textPersonName"
+                android:backgroundTint="#D4AF37"
+                android:textColor="#222222"/>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="PHONE NUMBER"
+                android:textColor="#06452F"
+                android:textStyle="bold"
+                android:textSize="12sp"/>
 
             <EditText
                 android:id="@+id/phone_input"
                 android:layout_width="match_parent"
-                android:layout_height="55dp"
-                android:layout_marginTop="10dp"
-                android:hint="Phone number"
-                android:inputType="phone"/>
+                android:layout_height="54dp"
+                android:layout_marginTop="6dp"
+                android:padding="12dp"
+                android:hint="Enter your phone number"
+                android:singleLine="true"
+                android:inputType="phone"
+                android:backgroundTint="#D4AF37"
+                android:textColor="#222222"/>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="DELIVERY ADDRESS"
+                android:textColor="#06452F"
+                android:textStyle="bold"
+                android:textSize="12sp"/>
 
             <EditText
                 android:id="@+id/address_input"
                 android:layout_width="match_parent"
                 android:layout_height="100dp"
-                android:layout_marginTop="10dp"
+                android:layout_marginTop="6dp"
+                android:padding="12dp"
                 android:gravity="top"
-                android:hint="Delivery address"
-                android:inputType="textMultiLine"/>
+                android:hint="Enter your delivery address"
+                android:inputType="textMultiLine|textCapSentences"
+                android:backgroundTint="#D4AF37"
+                android:textColor="#222222"/>
 
             <Button
                 android:id="@+id/save_profile_btn"
                 android:layout_width="match_parent"
-                android:layout_height="55dp"
-                android:layout_marginTop="18dp"
-                android:text="SAVE PROFILE"
+                android:layout_height="56dp"
+                android:layout_marginTop="24dp"
+                android:text="SAVE MY DETAILS"
+                android:textColor="#FFFFFF"
+                android:textStyle="bold"
+                android:textSize="15sp"
+                android:backgroundTint="#06452F"/>
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="18dp"
+            android:layout_marginEnd="18dp"
+            android:layout_marginTop="16dp"
+            android:padding="18dp"
+            android:orientation="vertical"
+            android:background="#FFFFFF"
+            android:elevation="3dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="YOUR ORDERS"
+                android:textColor="#06452F"
+                android:textSize="17sp"
                 android:textStyle="bold"/>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="5dp"
+                android:text="View your previous transactions and orders."
+                android:textColor="#777777"
+                android:textSize="13sp"/>
 
             <Button
                 android:id="@+id/my_orders_btn"
                 android:layout_width="match_parent"
                 android:layout_height="55dp"
-                android:layout_marginTop="12dp"
-                android:text="MY TRANSACTIONS"
-                android:textStyle="bold"/>
+                android:layout_marginTop="16dp"
+                android:text="VIEW MY TRANSACTIONS"
+                android:textColor="#06452F"
+                android:textStyle="bold"
+                android:backgroundTint="#F3D982"/>
 
         </LinearLayout>
 
-    </LinearLayout>
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="22dp"
+            android:text="DD KITCHEN  •  OFF OLISA ROAD, IJEBU ODE"
+            android:textColor="#777777"
+            android:textSize="11sp"
+            android:textStyle="bold"
+            android:gravity="center"/>
 
+    </LinearLayout>
 </ScrollView>
