@@ -21,7 +21,7 @@
             android:paddingBottom="25dp"
             android:background="#050907">
 
-            <!-- PREMIUM BRAND HEADER -->
+            <!-- BRAND HEADER -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -114,7 +114,7 @@
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:layout_marginStart="10dp"
-                    android:text="Ibadan Road, Ijebu Ode, Ogun State"
+                    android:text="Off Olisa Road, Ijebu Ode, Ogun State"
                     android:textColor="#F8F5EA"
                     android:textSize="12sp"
                     android:textStyle="bold"/>
@@ -163,7 +163,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="10dp"
-                        android:text="A Taste Worth\nComing Back For."
+                        android:text="A Taste Worth&#10;Coming Back For."
                         android:textColor="#FFFFFF"
                         android:textSize="32sp"
                         android:textStyle="bold"
@@ -196,8 +196,9 @@
 
             </FrameLayout>
 
-            <!-- MENU CALL-OUT -->
+            <!-- CLICKABLE MENU CALL-OUT -->
             <LinearLayout
+                android:id="@+id/menu_callout"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="14dp"
@@ -207,15 +208,19 @@
                 android:gravity="center_vertical"
                 android:padding="16dp"
                 android:background="#10291D"
-                android:elevation="4dp">
+                android:elevation="4dp"
+                android:clickable="true"
+                android:focusable="true">
 
-                <TextView
+                <ImageView
+                    android:id="@+id/menu_callout_logo"
                     android:layout_width="48dp"
                     android:layout_height="48dp"
-                    android:gravity="center"
-                    android:text="🍽"
-                    android:textSize="26sp"
-                    android:background="#174F3B"/>
+                    android:src="@drawable/logo"
+                    android:scaleType="fitCenter"
+                    android:background="#174F3B"
+                    android:padding="4dp"
+                    android:contentDescription="DD Kitchen logo"/>
 
                 <LinearLayout
                     android:layout_width="0dp"
@@ -252,7 +257,7 @@
 
             </LinearLayout>
 
-            <!-- CATEGORIES -->
+            <!-- DISTINCT DD KITCHEN CATEGORIES -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -264,7 +269,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="DISCOVER"
+                    android:text="DD KITCHEN COLLECTION"
                     android:textColor="#FFD76A"
                     android:textSize="10sp"
                     android:textStyle="bold"
@@ -302,7 +307,7 @@
                         android:layout_marginEnd="10dp"
                         android:gravity="center"
                         android:orientation="vertical"
-                        android:background="#10291D"
+                        android:background="#123D2B"
                         android:elevation="4dp">
 
                         <TextView
@@ -330,7 +335,7 @@
                         android:layout_marginEnd="10dp"
                         android:gravity="center"
                         android:orientation="vertical"
-                        android:background="#10291D"
+                        android:background="#183629"
                         android:elevation="4dp">
 
                         <TextView
@@ -345,7 +350,7 @@
                             android:layout_marginTop="7dp"
                             android:gravity="center"
                             android:text="Continental"
-                            android:textColor="#FFD76A"
+                            android:textColor="#FFFFFF"
                             android:textSize="13sp"
                             android:textStyle="bold"/>
 
@@ -358,7 +363,7 @@
                         android:layout_marginEnd="10dp"
                         android:gravity="center"
                         android:orientation="vertical"
-                        android:background="#10291D"
+                        android:background="#3B2417"
                         android:elevation="4dp">
 
                         <TextView
@@ -386,7 +391,7 @@
                         android:layout_marginEnd="10dp"
                         android:gravity="center"
                         android:orientation="vertical"
-                        android:background="#10291D"
+                        android:background="#292F19"
                         android:elevation="4dp">
 
                         <TextView
@@ -401,7 +406,7 @@
                             android:layout_marginTop="7dp"
                             android:gravity="center"
                             android:text="Rice Dishes"
-                            android:textColor="#FFD76A"
+                            android:textColor="#FFFFFF"
                             android:textSize="13sp"
                             android:textStyle="bold"/>
 
@@ -413,7 +418,7 @@
                         android:layout_height="112dp"
                         android:gravity="center"
                         android:orientation="vertical"
-                        android:background="#10291D"
+                        android:background="#35201F"
                         android:elevation="4dp">
 
                         <TextView
@@ -499,7 +504,7 @@
                 android:clipToPadding="false"
                 android:paddingBottom="10dp"/>
 
-            <!-- PREMIUM PROMO -->
+            <!-- PROMO -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -575,7 +580,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="7dp"
                     android:gravity="center"
-                    android:text="IBADAN ROAD, IJEBU ODE, OGUN STATE"
+                    android:text="OFF OLISA ROAD, IJEBU ODE, OGUN STATE"
                     android:textColor="#FFD76A"
                     android:textSize="11sp"
                     android:textStyle="bold"/>
@@ -586,7 +591,7 @@
 
     </ScrollView>
 
-    <!-- FIXED PREMIUM NAVIGATION -->
+    <!-- FIXED BOTTOM NAVIGATION -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="68dp"
