@@ -1,4 +1,4 @@
-package com.iyaadam.app;
+package com.ddkitchen.app;
 
 import android.media.MediaPlayer;
 import android.os.Bundle;

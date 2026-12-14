@@ -1,4 +1,4 @@
-package com.iyaadam.app;
+package com.ddkitchen.app;
 
 import android.content.Context;
 import android.view.LayoutInflater;

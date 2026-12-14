@@ -1,4 +1,4 @@
-package com.iyaadam.app;
+package com.ddkitchen.app;
 
 import android.content.Intent;
 import android.net.Uri;
@@ -31,12 +31,12 @@ public class MenuActivity extends AppCompatActivity {
     private static final String MENU_API =
             "https://iyaadam.uhd.com.ng/api/menu.php";
 
-    // Chicken and Co. WhatsApp number
+    // DD Kitchen WhatsApp number
     private static final String WHATSAPP_NUMBER =
             "2349137282177";
 
     private static final String RESTAURANT_NAME =
-            "Chicken and Co.";
+            "DD Kitchen";
 
     private static final String RESTAURANT_ADDRESS =
             "Ibadan Road, Ijebu Ode, Ogun State, Nigeria";
@@ -166,7 +166,7 @@ public class MenuActivity extends AppCompatActivity {
         if (whatsappButton != null) {
             whatsappButton.setOnClickListener(v ->
                     openWhatsApp(
-                            "Hello Chicken and Co.! " +
+                            "Hello DD Kitchen! " +
                             "I would like to make an order."
                     )
             );

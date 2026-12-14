@@ -1,4 +1,4 @@
-package com.iyaadam.app;
+package com.ddkitchen.app;
 
 public class Dish {
     public String id;

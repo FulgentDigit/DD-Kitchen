@@ -1,4 +1,4 @@
-package com.iyaadam.app;
+package com.ddkitchen.app;
 
 import android.content.Context;
 import android.graphics.drawable.Drawable;
@@ -63,7 +63,7 @@ public void onBindViewHolder(
     holder.artist.setText(
             music.artist != null && !music.artist.isEmpty()
                     ? music.artist
-                    : "IyaAdam Kitchen"
+                    : "DD Kitchen"
     );
 
     // Load album artwork from the server

@@ -1,4 +1,4 @@
-package com.iyaadam.app;
+package com.ddkitchen.app;
 
 import android.content.Intent;
 import android.graphics.Canvas;
@@ -197,7 +197,7 @@ public class ReceiptActivity extends AppCompatActivity {
         paint.setFakeBoldText(true);
 
         canvas.drawText(
-                "IyaAdam Kitchen",
+                "DD Kitchen",
                 40,
                 50,
                 paint
@@ -350,7 +350,7 @@ public class ReceiptActivity extends AppCompatActivity {
         y += 35;
 
         canvas.drawText(
-                "Thank you for ordering from IyaAdam Kitchen.",
+                "Thank you for ordering from DD Kitchen.",
                 40,
                 y,
                 paint
@@ -372,7 +372,7 @@ public class ReceiptActivity extends AppCompatActivity {
                         getExternalFilesDir(
                                 Environment.DIRECTORY_DOCUMENTS
                         ),
-                        "IyaAdam Receipts"
+                        "DD Kitchen Receipts"
                 );
 
         if (!directory.exists()) {
@@ -380,7 +380,7 @@ public class ReceiptActivity extends AppCompatActivity {
         }
 
         String filename =
-                "IyaAdam_Receipt_"
+                "DD_Kitchen_Receipt_"
                         + order.optString("order_number")
                         + ".pdf";
 

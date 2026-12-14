@@ -1,4 +1,4 @@
-package com.iyaadam.app;
+package com.ddkitchen.app;
 
 import android.Manifest;
 import android.content.Intent;
@@ -30,7 +30,7 @@ public class CustomOrderActivity extends AppCompatActivity {
             "https://iyaadam.uhd.com.ng/api/create_custom_order.php";
 
     private static final String RESTAURANT_NAME =
-            "Chicken and Co.";
+            "DD Kitchen";
 
     private static final String RESTAURANT_ADDRESS =
             "Ibadan Road, Ijebu Ode, Ogun State, Nigeria";
@@ -62,7 +62,7 @@ public class CustomOrderActivity extends AppCompatActivity {
         findViewById(R.id.custom_back_btn)
                 .setOnClickListener(v -> finish());
 
-        // Show Chicken and Co. contact information if these views exist.
+        // Show DD Kitchen contact information if these views exist.
         TextView addressView = findViewById(R.id.restaurant_address);
         if (addressView != null) {
             addressView.setText(RESTAURANT_ADDRESS);
@@ -78,7 +78,7 @@ public class CustomOrderActivity extends AppCompatActivity {
         if (whatsappButton != null) {
             whatsappButton.setOnClickListener(v ->
                     openWhatsApp(
-                            "Hello Chicken and Co.! " +
+                            "Hello DD Kitchen! " +
                             "I would like to make a custom order."
                     )
             );
@@ -247,7 +247,7 @@ public class CustomOrderActivity extends AppCompatActivity {
 
             try {
                 String boundary =
-                        "----ChickenCoBoundary" +
+                        "----DDKitchenBoundary" +
                                 System.currentTimeMillis();
 
                 URL url = new URL(API_URL);
@@ -277,7 +277,7 @@ public class CustomOrderActivity extends AppCompatActivity {
                 // Preserve the existing customer profile integration.
                 android.content.SharedPreferences prefs =
                         getSharedPreferences(
-                                "IyaAdamProfile",
+                                "DDKitchenProfile",
                                 MODE_PRIVATE
                         );
 

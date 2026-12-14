@@ -1,4 +1,4 @@
-package com.iyaadam.app;
+package com.ddkitchen.app;
 
 import android.content.Intent;
 import android.os.Bundle;
@@ -55,7 +55,7 @@ private void setupNavigation() {
     setClickListener(R.id.ic_home, v ->
             Toast.makeText(
                     MainActivity.this,
-                    "Welcome to Chicken and Co.!",
+                    "Welcome to DD Kitchen!",
                     Toast.LENGTH_SHORT
             ).show()
     );

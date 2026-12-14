@@ -1,4 +1,4 @@
-package com.iyaadam.app;
+package com.ddkitchen.app;
 
 import android.content.ClipData;
 import android.content.ClipboardManager;
@@ -23,9 +23,9 @@ import java.util.Locale;
 
 public class CheckoutActivity extends AppCompatActivity {
 
-    private static final String RESTAURANT_NAME = "Chicken and Co.";
+    private static final String RESTAURANT_NAME = "DD Kitchen";
     private static final String BANK_NAME = "First Bank";
-    private static final String ACCOUNT_NAME = "Chicken & Co.";
+    private static final String ACCOUNT_NAME = "DD Kitchen";
     private static final String ACCOUNT_NUMBER = "1234678910";
     private static final String WHATSAPP_NUMBER = "2349137282177";
 
@@ -265,7 +265,7 @@ public class CheckoutActivity extends AppCompatActivity {
     ) {
         StringBuilder message = new StringBuilder();
 
-        message.append("Hello Chicken & Co.!\n");
+        message.append("Hello DD Kitchen!\n");
         message.append("I would like to place a food order.\n\n");
 
         message.append("CUSTOMER DETAILS\n");

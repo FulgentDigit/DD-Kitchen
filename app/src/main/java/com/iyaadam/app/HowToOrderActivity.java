@@ -1,4 +1,4 @@
-package com.iyaadam.app;
+package com.ddkitchen.app;
 
 import android.os.Bundle;
 import android.widget.ImageButton;

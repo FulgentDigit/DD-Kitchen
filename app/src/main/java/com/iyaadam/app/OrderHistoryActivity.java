@@ -1,4 +1,4 @@
-package com.iyaadam.app;
+package com.ddkitchen.app;
 
 import android.content.Context;
 import android.content.Intent;
@@ -48,7 +48,7 @@ public class OrderHistoryActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_order_history);
 
-        preferences = getSharedPreferences("iyaadam_profile", Context.MODE_PRIVATE);
+        preferences = getSharedPreferences("dd_kitchen_profile", Context.MODE_PRIVATE);
 
         ordersRecycler = findViewById(R.id.orders_recycler);
         progressBar = findViewById(R.id.progress_bar);

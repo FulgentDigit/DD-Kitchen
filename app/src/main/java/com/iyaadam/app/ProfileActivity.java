@@ -1,4 +1,4 @@
-package com.iyaadam.app;
+package com.ddkitchen.app;
 
 import android.content.Context;
 import android.content.Intent;
@@ -27,7 +27,7 @@ public class ProfileActivity extends AppCompatActivity {
         setContentView(R.layout.activity_profile);
 
         preferences = getSharedPreferences(
-                "iyaadam_profile",
+                "dd_kitchen_profile",
                 Context.MODE_PRIVATE
         );
 
