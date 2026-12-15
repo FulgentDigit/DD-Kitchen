@@ -20,7 +20,7 @@ public class MainActivity extends AppCompatActivity
     private List<Dish> dishes;
 
     @Override
-    packageoid onCreate(Bundle savedInstanceState) {
+    protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
@@ -41,7 +41,6 @@ public class MainActivity extends AppCompatActivity
             return;
         }
 
-        // Configure homepage featured dishes grid
         GridLayoutManager layoutManager =
                 new GridLayoutManager(this, 2);
 
@@ -53,8 +52,6 @@ public class MainActivity extends AppCompatActivity
 
         adapter = new DishAdapter(this, dishes, this);
         dishesRecycler.setAdapter(adapter);
-
-        adapter.notifyDataSetChanged();
     }
 
     private void setupNavigation() {
@@ -67,45 +64,40 @@ public class MainActivity extends AppCompatActivity
                 ).show()
         );
 
-        // Menu
         setClickListener(R.id.ic_search, v -> openMenu());
 
-        // Cart
         setClickListener(R.id.ic_cart_nav, v -> openCart());
 
-        // Music
         setClickListener(R.id.ic_orders, v ->
-                startActivity(
-                        new Intent(
-                                MainActivity.this,
-                                MusicPlayerActivity.class
-                        )
-                )
+                startActivity(new Intent(
+                        MainActivity.this,
+                        MusicPlayerActivity.class
+                ))
         );
 
-        // Profile
         setClickListener(R.id.ic_person, v ->
-                startActivity(
-                        new Intent(
-                                MainActivity.this,
-                                ProfileActivity.class
-                        )
-                )
+                startActivity(new Intent(
+                        MainActivity.this,
+                        ProfileActivity.class
+                ))
         );
     }
 
     private void setupActionButtons() {
 
-        // Homepage order button
+        // Hero order button
         setClickListener(R.id.btn_order_now, v -> openMenu());
 
-        // Explore menu / View all button
+        // View all featured dishes
         setClickListener(R.id.btn_view_all, v -> openMenu());
 
-        // Header cart button
+        // Explore Menu callout
+        setClickListener(R.id.menu_callout, v -> openMenu());
+
+        // Header basket
         setClickListener(R.id.ic_cart_header, v -> openCart());
 
-        // Bottom order button, if present in activity_main.xml
+        // Bottom full menu button
         setClickListener(R.id.btn_order_bottom, v -> openMenu());
     }
 
@@ -121,21 +113,17 @@ public class MainActivity extends AppCompatActivity
     }
 
     private void openMenu() {
-        Intent intent = new Intent(
+        startActivity(new Intent(
                 MainActivity.this,
                 MenuActivity.class
-        );
-
-        startActivity(intent);
+        ));
     }
 
     private void openCart() {
-        Intent intent = new Intent(
+        startActivity(new Intent(
                 MainActivity.this,
                 CartActivity.class
-        );
-
-        startActivity(intent);
+        ));
     }
 
     private List<Dish> createSampleDishes() {
@@ -143,99 +131,51 @@ public class MainActivity extends AppCompatActivity
         List<Dish> list = new ArrayList<>();
 
         list.add(new Dish(
-                "1",
-                "Fufu & Ewedu",
-                2500,
+                "1", "Fufu & Ewedu", 2500,
                 "Traditional African delicacy",
-                "images",
-                4.7,
-                152,
-                20,
-                true
+                "images", 4.7, 152, 20, true
         ));
 
         list.add(new Dish(
-                "2",
-                "Jollof Rice & Chicken",
-                3000,
+                "2", "Jollof Rice & Chicken", 3000,
                 "Classic Nigerian taste",
-                "images8",
-                4.8,
-                198,
-                25,
-                true
+                "images8", 4.8, 198, 25, true
         ));
 
         list.add(new Dish(
-                "3",
-                "Goat Meat Pepper Sauce",
-                3500,
+                "3", "Goat Meat Pepper Sauce", 3500,
                 "Tender goat in spicy sauce",
-                "images13",
-                4.6,
-                87,
-                30,
-                true
+                "images13", 4.6, 87, 30, true
         ));
 
         list.add(new Dish(
-                "4",
-                "Creamy Pasta & Chicken",
-                3500,
+                "4", "Creamy Pasta & Chicken", 3500,
                 "Rich and satisfying",
-                "images234",
-                4.5,
-                124,
-                15,
-                true
+                "images234", 4.5, 124, 15, true
         ));
 
         list.add(new Dish(
-                "5",
-                "Moi Moi",
-                1500,
+                "5", "Moi Moi", 1500,
                 "Steamed bean pudding",
-                "images10",
-                4.4,
-                76,
-                20,
-                true
+                "images10", 4.4, 76, 20, true
         ));
 
         list.add(new Dish(
-                "6",
-                "Pepper Soup",
-                2000,
+                "6", "Pepper Soup", 2000,
                 "Hot, flavourful broth",
-                "images11",
-                4.3,
-                95,
-                15,
-                true
+                "images11", 4.3, 95, 15, true
         ));
 
         list.add(new Dish(
-                "7",
-                "Pounded Yam & Egusi",
-                4000,
+                "7", "Pounded Yam & Egusi", 4000,
                 "Smooth yam with rich egusi soup",
-                "images13",
-                4.9,
-                213,
-                25,
-                true
+                "images13", 4.9, 213, 25, true
         ));
 
         list.add(new Dish(
-                "8",
-                "Rice & Vegetables",
-                2200,
+                "8", "Rice & Vegetables", 2200,
                 "Rice tossed with mixed vegetables",
-                "images15",
-                4.2,
-                64,
-                18,
-                true
+                "images15", 4.2, 64, 18, true
         ));
 
         return list;
