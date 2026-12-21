@@ -13,5 +13,5 @@ dependencyResolutionManagement {
         maven { url 'https://jitpack.io' }
     }
 }
-rootProject.name = "DD Kitchen"
+rootProject.name = "Ifeoluwa's Place"
 include ':app'

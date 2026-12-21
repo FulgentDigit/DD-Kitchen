@@ -18,21 +18,21 @@ workflows:
           gradle wrapper --gradle-version 8.14.1
           chmod +x gradlew
 
-      - name: Build DD Kitchen Debug APK
+      - name: Build Ifeoluwa's Place Debug APK
         script: |
           ./gradlew clean assembleDebug --stacktrace
 
     artifacts:
       - app/build/outputs/apk/debug/app-debug.apk
 
-  dd-kitchen-release:
+  ifeoluwas-place-release:
     name: DD-Kitchen Signed Release
     max_build_duration: 120
     instance_type: mac_mini_m2
 
     environment:
       android_signing:
-        - dd-kitchen-upload
+        - ifeoluwas-place-upload
       vars:
         PACKAGE_NAME: "com.ddkitchen.app"
 
@@ -71,7 +71,7 @@ workflows:
 
           echo "Keystore file and signing variables are available."
 
-      - name: Build signed DD Kitchen AAB
+      - name: Build signed Ifeoluwa's Place AAB
         script: |
           set -e
           ./gradlew clean bundleRelease --stacktrace
