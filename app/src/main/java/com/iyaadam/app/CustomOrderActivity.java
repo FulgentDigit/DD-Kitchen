@@ -30,13 +30,13 @@ public class CustomOrderActivity extends AppCompatActivity {
             "https://iyaadam.uhd.com.ng/api/create_custom_order.php";
 
     private static final String RESTAURANT_NAME =
-            "DD Kitchen";
+            "Ifeoluwa's Place";
 
     private static final String RESTAURANT_ADDRESS =
-            "Ibadan Road, Ijebu Ode, Ogun State, Nigeria";
+            "54 Abeokuta Road, Folagbade Street, Ijebu Ode 120261, Ogun State, Nigeria";
 
     private static final String WHATSAPP_NUMBER =
-            "2347089364492";
+            "2347061889237";
 
     private static final int RECORD_AUDIO_REQUEST = 101;
 
@@ -62,7 +62,7 @@ public class CustomOrderActivity extends AppCompatActivity {
         findViewById(R.id.custom_back_btn)
                 .setOnClickListener(v -> finish());
 
-        // Show DD Kitchen contact information if these views exist.
+        // Show Ifeoluwa's Place contact information if these views exist.
         TextView addressView = findViewById(R.id.restaurant_address);
         if (addressView != null) {
             addressView.setText(RESTAURANT_ADDRESS);
@@ -78,7 +78,7 @@ public class CustomOrderActivity extends AppCompatActivity {
         if (whatsappButton != null) {
             whatsappButton.setOnClickListener(v ->
                     openWhatsApp(
-                            "Hello DD Kitchen! " +
+                            "Hello Ifeoluwa's Place! " +
                             "I would like to make a custom order."
                     )
             );
@@ -247,7 +247,7 @@ public class CustomOrderActivity extends AppCompatActivity {
 
             try {
                 String boundary =
-                        "----DDKitchenBoundary" +
+                        "----IfeoluwasPlaceBoundary" +
                                 System.currentTimeMillis();
 
                 URL url = new URL(API_URL);
@@ -277,7 +277,7 @@ public class CustomOrderActivity extends AppCompatActivity {
                 // Preserve the existing customer profile integration.
                 android.content.SharedPreferences prefs =
                         getSharedPreferences(
-                                "DDKitchenProfile",
+                                "IfeoluwasPlaceProfile",
                                 MODE_PRIVATE
                         );
 

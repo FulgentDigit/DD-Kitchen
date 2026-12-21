@@ -59,7 +59,7 @@ public class MainActivity extends AppCompatActivity
         setClickListener(R.id.ic_home, v ->
                 Toast.makeText(
                         MainActivity.this,
-                        "Welcome to DD Kitchen!",
+                        "Welcome to Ifeoluwa's Place!",
                         Toast.LENGTH_SHORT
                 ).show()
         );

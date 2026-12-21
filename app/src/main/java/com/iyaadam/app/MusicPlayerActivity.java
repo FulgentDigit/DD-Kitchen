@@ -31,7 +31,7 @@ import java.util.List;
 
 public class MusicPlayerActivity extends AppCompatActivity {
 
-private static final String TAG = "DDKitchenMusic";
+private static final String TAG = "IfeoluwasPlaceMusic";
 
 private static final String MUSIC_API =
         "https://iyaadam.uhd.com.ng/api/music.php";
@@ -348,7 +348,7 @@ private void loadPlaylistFromServer() {
                         getJsonString(
                                 item,
                                 "artist",
-                                "DD Kitchen"
+                                "Ifeoluwa's Place"
                         );
 
                 String albumArt =
@@ -566,7 +566,7 @@ private void showTrackInfo(Music track) {
     trackArtist.setText(
             track.artist == null
                     || track.artist.trim().isEmpty()
-                    ? "DD Kitchen"
+                    ? "Ifeoluwa's Place"
                     : track.artist
     );
 

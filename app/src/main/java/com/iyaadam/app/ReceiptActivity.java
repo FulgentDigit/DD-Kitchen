@@ -197,7 +197,7 @@ public class ReceiptActivity extends AppCompatActivity {
         paint.setFakeBoldText(true);
 
         canvas.drawText(
-                "DD Kitchen",
+                "Ifeoluwa's Place",
                 40,
                 50,
                 paint
@@ -350,7 +350,7 @@ public class ReceiptActivity extends AppCompatActivity {
         y += 35;
 
         canvas.drawText(
-                "Thank you for ordering from DD Kitchen.",
+                "Thank you for ordering from Ifeoluwa's Place.",
                 40,
                 y,
                 paint
@@ -359,7 +359,7 @@ public class ReceiptActivity extends AppCompatActivity {
         y += 20;
 
         canvas.drawText(
-                "Developed by fdc: +2347089364492",
+                "Developed by fdc: +2347061889237",
                 40,
                 y,
                 paint
@@ -372,7 +372,7 @@ public class ReceiptActivity extends AppCompatActivity {
                         getExternalFilesDir(
                                 Environment.DIRECTORY_DOCUMENTS
                         ),
-                        "DD Kitchen Receipts"
+                        "Ifeoluwa's Place Receipts"
                 );
 
         if (!directory.exists()) {

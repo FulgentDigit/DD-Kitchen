@@ -63,7 +63,7 @@ public void onBindViewHolder(
     holder.artist.setText(
             music.artist != null && !music.artist.isEmpty()
                     ? music.artist
-                    : "DD Kitchen"
+                    : "Ifeoluwa's Place"
     );
 
     // Load album artwork from the server

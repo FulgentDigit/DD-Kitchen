@@ -23,11 +23,11 @@ import java.util.Locale;
 
 public class CheckoutActivity extends AppCompatActivity {
 
-    private static final String RESTAURANT_NAME = "DD Kitchen";
+    private static final String RESTAURANT_NAME = "Ifeoluwa's Place";
     private static final String BANK_NAME = "First Bank";
-    private static final String ACCOUNT_NAME = "DD Kitchen";
+    private static final String ACCOUNT_NAME = "Ifeoluwa's Place";
     private static final String ACCOUNT_NUMBER = "1234678910";
-    private static final String WHATSAPP_NUMBER = "2349137282177";
+    private static final String WHATSAPP_NUMBER = "2347061889237";
 
     private EditText nameInput;
     private EditText phoneInput;
@@ -265,7 +265,7 @@ public class CheckoutActivity extends AppCompatActivity {
     ) {
         StringBuilder message = new StringBuilder();
 
-        message.append("Hello DD Kitchen!\n");
+        message.append("Hello Ifeoluwa's Place!\n");
         message.append("I would like to place a food order.\n\n");
 
         message.append("CUSTOMER DETAILS\n");

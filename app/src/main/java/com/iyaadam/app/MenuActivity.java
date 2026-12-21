@@ -28,19 +28,19 @@ import java.util.concurrent.Executors;
 
 public class MenuActivity extends AppCompatActivity {
 
-    // DD Kitchen now uses the existing IyaAdam Kitchen menu API
+    // Ifeoluwa's Place now uses the existing IyaAdam Kitchen menu API
     private static final String MENU_API =
             "https://iyaadam.uhd.com.ng/api/menu.php";
 
-    // DD Kitchen WhatsApp number
+    // Ifeoluwa's Place WhatsApp number
     private static final String WHATSAPP_NUMBER =
-            "2349078917130";
+            "2347061889237";
 
     private static final String RESTAURANT_NAME =
-            "DD Kitchen";
+            "Ifeoluwa's Place";
 
     private static final String RESTAURANT_ADDRESS =
-            "Off Olisa Road, Ijebu Ode, Ogun State, Nigeria";
+            "54 Abeokuta Road, Folagbade Street, Ijebu Ode 120261, Ogun State, Nigeria";
 
     private RecyclerView menuRecycler;
     private TextView restaurantName;
@@ -172,7 +172,7 @@ public class MenuActivity extends AppCompatActivity {
         if (whatsappButton != null) {
             whatsappButton.setOnClickListener(v ->
                     openWhatsApp(
-                            "Hello DD Kitchen! I would like to make an order."
+                            "Hello Ifeoluwa's Place! I would like to make an order."
                     )
             );
         }
