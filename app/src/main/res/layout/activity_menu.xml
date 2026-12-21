@@ -45,7 +45,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="DD KITCHEN"
+                    android:text="IFEOLUWA'S PLACE"
                     android:textColor="#F4B942"
                     android:textSize="21sp"
                     android:textStyle="bold"
@@ -69,7 +69,7 @@
                 android:padding="4dp"
                 android:src="@drawable/logo"
                 android:scaleType="fitCenter"
-                android:contentDescription="DD Kitchen logo" />
+                android:contentDescription="Ifeoluwa's Place logo" />
 
         </LinearLayout>
 
@@ -114,7 +114,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
-                android:text="Your next favourite meal is waiting. Discover great flavour at DD Kitchen"
+                android:text="Your next favourite meal is waiting. Discover great flavour at Ifeoluwa's Place"
                 android:textColor="#D6D0C4"
                 android:textSize="14sp"
                 android:lineSpacingExtra="4dp" />
@@ -141,7 +141,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
-                android:text="DD Kitchen"
+                android:text="Ifeoluwa's Place"
                 android:textColor="#F4B942"
                 android:textSize="12sp"
                 android:textStyle="bold" />
@@ -151,7 +151,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="5dp"
-                android:text="📍 Off Olisa Road, Ijebu Ode, Ogun State, Nigeria"
+                android:text="📍 54 Abeokuta Road, Folagbade Street, Ijebu Ode 120261, Ogun State, Nigeria"
                 android:textColor="#C9C3B7"
                 android:textSize="11sp"
                 android:lineSpacingExtra="3dp" />
@@ -451,14 +451,14 @@
                 android:layout_gravity="center_horizontal"
                 android:src="@drawable/logo"
                 android:scaleType="fitCenter"
-                android:contentDescription="DD Kitchen logo" />
+                android:contentDescription="Ifeoluwa's Place logo" />
 
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="10dp"
                 android:gravity="center"
-                android:text="DD KITCHEN"
+                android:text="IFEOLUWA'S PLACE"
                 android:textColor="#F4B942"
                 android:textSize="22sp"
                 android:textStyle="bold"
@@ -495,7 +495,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="7dp"
-                android:text="Off Olisa Road, Ijebu Ode, Ogun State, Nigeria"
+                android:text="54 Abeokuta Road, Folagbade Street, Ijebu Ode 120261, Ogun State, Nigeria"
                 android:textColor="#D2D2D2"
                 android:textSize="13sp"
                 android:lineSpacingExtra="4dp" />
@@ -520,7 +520,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="10dp"
                 android:gravity="center"
-                android:text="+234 907 891 7130"
+                android:text="+234 706 188 9237"
                 android:textColor="#F4B942"
                 android:textSize="14sp"
                 android:textStyle="bold" />

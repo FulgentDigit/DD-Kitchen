@@ -36,7 +36,7 @@
                     android:layout_height="66dp"
                     android:src="@drawable/logo"
                     android:scaleType="fitCenter"
-                    android:contentDescription="DD Kitchen logo"/>
+                    android:contentDescription="Ifeoluwa's Place logo"/>
 
                 <LinearLayout
                     android:layout_width="0dp"
@@ -58,7 +58,7 @@
                         android:id="@+id/restaurant_heading"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="DD KITCHEN"
+                        android:text="IFEOLUWA'S PLACE"
                         android:textColor="#FFFFFF"
                         android:textSize="25sp"
                         android:textStyle="bold"
@@ -114,7 +114,7 @@
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:layout_marginStart="10dp"
-                    android:text="Off Olisa Road, Ijebu Ode, Ogun State"
+                    android:text="54 Abeokuta Road, Folagbade Street, Ijebu Ode 120261, Ogun State"
                     android:textColor="#F8F5EA"
                     android:textSize="12sp"
                     android:textStyle="bold"/>
@@ -136,7 +136,7 @@
                     android:layout_height="match_parent"
                     android:src="@drawable/images8"
                     android:scaleType="centerCrop"
-                    android:contentDescription="DD Kitchen featured food"/>
+                    android:contentDescription="Ifeoluwa's Place featured food"/>
 
                 <View
                     android:layout_width="match_parent"
@@ -153,7 +153,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="✦  THE DD KITCHEN EXPERIENCE"
+                        android:text="✦  THE IFEOLUWA'S PLACE EXPERIENCE"
                         android:textColor="#FFD76A"
                         android:textSize="10sp"
                         android:textStyle="bold"
@@ -220,7 +220,7 @@
                     android:scaleType="fitCenter"
                     android:background="#174F3B"
                     android:padding="4dp"
-                    android:contentDescription="DD Kitchen logo"/>
+                    android:contentDescription="Ifeoluwa's Place logo"/>
 
                 <LinearLayout
                     android:layout_width="0dp"
@@ -257,7 +257,7 @@
 
             </LinearLayout>
 
-            <!-- DISTINCT DD KITCHEN CATEGORIES -->
+            <!-- DISTINCT IFEOLUWA'S PLACE CATEGORIES -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -269,7 +269,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="DD KITCHEN COLLECTION"
+                    android:text="IFEOLUWA'S PLACE COLLECTION"
                     android:textColor="#FFD76A"
                     android:textSize="10sp"
                     android:textStyle="bold"
@@ -564,7 +564,7 @@
                     android:layout_height="65dp"
                     android:src="@drawable/logo"
                     android:scaleType="fitCenter"
-                    android:contentDescription="DD Kitchen logo"/>
+                    android:contentDescription="Ifeoluwa's Place logo"/>
 
                 <TextView
                     android:layout_width="match_parent"
@@ -580,7 +580,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="7dp"
                     android:gravity="center"
-                    android:text="OFF OLISA ROAD, IJEBU ODE, OGUN STATE"
+                    android:text="54 ABEOKUTA ROAD, FOLAGBADE STREET, IJEBU ODE"
                     android:textColor="#FFD76A"
                     android:textSize="11sp"
                     android:textStyle="bold"/>

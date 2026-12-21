@@ -158,14 +158,14 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="🏪 About DD Kitchen"
+                    android:text="🏪 About Ifeoluwa's Place"
                     android:textSize="16sp"
                     android:textStyle="bold"
                     android:textColor="@color/header_green" />
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="For Delicious Food Experience: Visit DD Kitchen @ Awokoya, Ijebu Ode. We deliver authentic Nigerian cuisine with premium ingredients, prepared fresh daily for your satisfaction."
+                    android:text="For Delicious Food Experience: Visit Ifeoluwa's Place @ 54 Abeokuta Road, Folagbade Street, Ijebu Ode. We deliver authentic Nigerian cuisine with premium ingredients, prepared fresh daily for your satisfaction."
                     android:textSize="13sp"
                     android:textColor="@color/header_green"
                     android:layout_marginTop="8dp" />

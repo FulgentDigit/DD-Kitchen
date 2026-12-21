@@ -32,7 +32,7 @@
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:layout_marginStart="10dp"
-                android:text="DD Kitchen"
+                android:text="Ifeoluwa's Place"
                 android:textColor="#FFFFFF"
                 android:textSize="23sp"
                 android:textStyle="bold" />
@@ -173,7 +173,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="24dp"
             android:gravity="center"
-            android:text="DD Kitchen"
+            android:text="Ifeoluwa's Place"
             android:textColor="@color/gold"
             android:textSize="17sp"
             android:textStyle="bold" />
@@ -184,7 +184,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="7dp"
             android:gravity="center"
-            android:text="Ibadan Road, Ijebu Ode, Ogun State, Nigeria"
+            android:text="54 Abeokuta Road, Folagbade Street, Ijebu Ode 120261, Ogun State, Nigeria"
             android:textColor="#D8E8E2"
             android:textSize="13sp" />
 
@@ -193,7 +193,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="7dp"
             android:gravity="center"
-            android:text="WhatsApp: 07089364492"
+            android:text="WhatsApp: 07061889237"
             android:textColor="#AFC6BC"
             android:textSize="13sp" />
 

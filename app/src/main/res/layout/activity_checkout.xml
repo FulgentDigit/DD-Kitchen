@@ -57,7 +57,7 @@ android:background="#07110E">
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="DD KITCHEN"
+            android:text="IFEOLUWA'S PLACE"
             android:textColor="#F04444"
             android:textStyle="bold"
             android:textSize="12sp" />
@@ -317,7 +317,7 @@ android:background="#07110E">
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
-                            android:text="9078917130"
+                            android:text="07061889237"
                             android:textColor="#10291C"
                             android:textSize="23sp"
                             android:textStyle="bold"
@@ -423,7 +423,7 @@ android:background="#07110E">
     android:padding="2dp"
     android:background="@drawable/dd_whatsapp_circle"
     android:elevation="10dp"
-    android:contentDescription="Chat with DD Kitchen on WhatsApp"
+    android:contentDescription="Chat with Ifeoluwa's Place on WhatsApp"
     android:clickable="true"
     android:focusable="true" />
 
