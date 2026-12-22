@@ -3,6 +3,7 @@ package com.ddkitchen.app;
 import android.content.Context;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
+import android.net.Uri;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -24,7 +25,7 @@ public class DishAdapter
         extends RecyclerView.Adapter<DishAdapter.DishViewHolder> {
 
     private static final String IMAGE_BASE_URL =
-            "https://iyaadam.uhd.com.ng/";
+            "https://iyaadam.uhd.com.ng/uploads/";
 
     private final Context context;
     private final List<Dish> dishes;
@@ -78,14 +79,10 @@ public class DishAdapter
         );
 
         holder.dishDescription.setText(
-                dish.description != null
-                        ? dish.description
-                        : ""
+                dish.description != null ? dish.description : ""
         );
 
-        holder.prepTime.setText(
-                dish.prepTime + " mins"
-        );
+        holder.prepTime.setText(dish.prepTime + " mins");
 
         holder.rating.setText(
                 String.format(
@@ -96,17 +93,13 @@ public class DishAdapter
                 )
         );
 
-        // Prevent recycled views from showing the wrong dish image.
         holder.dishImage.setTag(dish.imageUrl);
 
         holder.dishImage.setImageResource(
                 android.R.drawable.ic_menu_gallery
         );
 
-        loadImage(
-                holder.dishImage,
-                dish.imageUrl
-        );
+        loadImage(holder.dishImage, dish.imageUrl);
 
         holder.itemView.setOnClickListener(v -> {
             if (listener != null) {
@@ -143,6 +136,7 @@ public class DishAdapter
     }
 
     private String resolveImageUrl(String imageSource) {
+
         if (imageSource == null || imageSource.trim().isEmpty()) {
             return "";
         }
@@ -151,20 +145,29 @@ public class DishAdapter
 
         if (imageSource.startsWith("https://")
                 || imageSource.startsWith("http://")) {
-            return imageSource;
+            return imageSource.replace(" ", "%20");
         }
 
-        if (imageSource.startsWith("/")) {
-            return IMAGE_BASE_URL + imageSource.substring(1);
+        // Remove old upload directory references.
+        while (imageSource.startsWith("/")) {
+            imageSource = imageSource.substring(1);
         }
 
-        // Relative image paths from the existing menu API.
-        if (imageSource.contains("/")) {
-            return IMAGE_BASE_URL + imageSource;
+        if (imageSource.startsWith("uploads/")) {
+            imageSource = imageSource.substring("uploads/".length());
         }
 
-        // Handle image names such as images8 or dish.jpg.
-        return IMAGE_BASE_URL + "upload/products/" + imageSource;
+        if (imageSource.startsWith("upload/products/")) {
+            imageSource = imageSource.substring(
+                    "upload/products/".length()
+            );
+        }
+
+        // Encode filenames containing spaces and brackets.
+        String encodedName = Uri.encode(imageSource)
+                .replace("%2F", "/");
+
+        return IMAGE_BASE_URL + encodedName;
     }
 
     private void loadImage(
@@ -177,11 +180,8 @@ public class DishAdapter
 
         String imageUrl = resolveImageUrl(imageSource);
 
-        if (imageUrl.isEmpty()) {
-            return;
-        }
-
         imageExecutor.execute(() -> {
+
             Bitmap bitmap = null;
             HttpURLConnection connection = null;
             InputStream input = null;
@@ -190,8 +190,8 @@ public class DishAdapter
                 URL url = new URL(imageUrl);
 
                 connection = (HttpURLConnection) url.openConnection();
-                connection.setConnectTimeout(12000);
-                connection.setReadTimeout(12000);
+                connection.setConnectTimeout(15000);
+                connection.setReadTimeout(15000);
                 connection.setRequestMethod("GET");
                 connection.setDoInput(true);
 
@@ -214,14 +214,18 @@ public class DishAdapter
                     );
                 }
 
-            } catch (Exception ignored) {
+            } catch (Exception e) {
+                android.util.Log.e(
+                        "DishAdapter",
+                        "Image loading failed: " + imageUrl,
+                        e
+                );
+
             } finally {
+
                 try {
-                    if (input != null) {
-                        input.close();
-                    }
-                } catch (Exception ignored) {
-                }
+                    if (input != null) input.close();
+                } catch (Exception ignored) {}
 
                 if (connection != null) {
                     connection.disconnect();
@@ -231,6 +235,7 @@ public class DishAdapter
             Bitmap finalBitmap = bitmap;
 
             imageView.post(() -> {
+
                 Object currentTag = imageView.getTag();
 
                 if (currentTag == null
