@@ -34,7 +34,7 @@
                     android:id="@+id/header_logo"
                     android:layout_width="66dp"
                     android:layout_height="66dp"
-                    android:src="@drawable/logo"
+                    android:src="@drawable/ic_logo"
                     android:scaleType="fitCenter"
                     android:contentDescription="Ifeoluwa's Place logo"/>
 
@@ -216,7 +216,7 @@
                     android:id="@+id/menu_callout_logo"
                     android:layout_width="48dp"
                     android:layout_height="48dp"
-                    android:src="@drawable/logo"
+                    android:src="@drawable/ic_logo"
                     android:scaleType="fitCenter"
                     android:background="#174F3B"
                     android:padding="4dp"
@@ -562,7 +562,7 @@
                 <ImageView
                     android:layout_width="76dp"
                     android:layout_height="65dp"
-                    android:src="@drawable/logo"
+                    android:src="@drawable/ic_logo"
                     android:scaleType="fitCenter"
                     android:contentDescription="Ifeoluwa's Place logo"/>
 
