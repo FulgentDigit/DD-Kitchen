@@ -6,7 +6,7 @@ import android.view.View;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.recyclerview.widget.GridLayoutManager;
+import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import org.json.JSONArray;
@@ -59,7 +59,7 @@ public class MainActivity extends AppCompatActivity
         }
 
         dishesRecycler.setLayoutManager(
-                new GridLayoutManager(this, 2)
+                new LinearLayoutManager(this, RecyclerView.HORIZONTAL, false)
         );
 
         dishesRecycler.setNestedScrollingEnabled(false);
