@@ -3,20 +3,20 @@ android:layout_width="match_parent"
 android:layout_height="wrap_content"
 android:layout_margin="7dp"
 android:orientation="vertical"
-android:background="#202020"
+android:background="#FFFFFF"
 android:elevation="7dp"
 android:clipToOutline="true">
 
 <!-- Food Image -->
 <FrameLayout
     android:layout_width="match_parent"
-    android:layout_height="155dp">
+    android:layout_height="180dp">
 
     <ImageView
         android:id="@+id/dish_image"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:background="#302B22"
+        android:background="#F1E8D9"
         android:scaleType="centerCrop"
         android:contentDescription="Dish image" />
 
@@ -31,11 +31,11 @@ android:clipToOutline="true">
         android:paddingTop="5dp"
         android:paddingBottom="5dp"
         android:text="IFEOLUWA'S PLACE"
-        android:textColor="#17130C"
+        android:textColor="#24211C"
         android:textSize="9sp"
         android:textStyle="bold"
         android:letterSpacing="0.08"
-        android:background="#F4B942" />
+        android:background="#D49A16" />
 
     <View
         android:layout_width="match_parent"
@@ -68,7 +68,7 @@ android:clipToOutline="true">
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="Grilled Chicken"
-        android:textColor="#FFF4D8"
+        android:textColor="#24211C"
         android:textSize="16sp"
         android:textStyle="bold"
         android:maxLines="2"
@@ -82,7 +82,7 @@ android:clipToOutline="true">
         android:layout_height="wrap_content"
         android:layout_marginTop="5dp"
         android:text="Deliciously prepared with rich flavours."
-        android:textColor="#D0CCC3"
+        android:textColor="#71695F"
         android:textSize="12sp"
         android:lineSpacingExtra="2dp"
         android:maxLines="2"
@@ -103,7 +103,7 @@ android:clipToOutline="true">
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:text="4.5 ⭐ (42)"
-            android:textColor="#F4B942"
+            android:textColor="#D49A16"
             android:textSize="11sp"
             android:textStyle="bold"
             android:maxLines="1"
@@ -118,9 +118,9 @@ android:clipToOutline="true">
             android:paddingTop="5dp"
             android:paddingBottom="5dp"
             android:text="20 mins"
-            android:textColor="#F5E8C9"
+            android:textColor="#62594E"
             android:textSize="10sp"
-            android:background="#353027"
+            android:background="#F3EBDD"
             android:maxLines="1" />
 
     </LinearLayout>
@@ -131,7 +131,7 @@ android:clipToOutline="true">
         android:layout_height="1dp"
         android:layout_marginTop="12dp"
         android:layout_marginBottom="10dp"
-        android:background="#51432B" />
+        android:background="#E9DFC9" />
 
     <!-- Price and Add to Cart -->
     <LinearLayout
@@ -151,7 +151,7 @@ android:clipToOutline="true">
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="PRICE"
-                android:textColor="#B8A783"
+                android:textColor="#81745D"
                 android:textSize="9sp"
                 android:textStyle="bold"
                 android:letterSpacing="0.12" />
@@ -162,7 +162,7 @@ android:clipToOutline="true">
                 android:layout_height="wrap_content"
                 android:layout_marginTop="3dp"
                 android:text="₦3,500"
-                android:textColor="#F4B942"
+                android:textColor="#D49A16"
                 android:textSize="18sp"
                 android:textStyle="bold"
                 android:maxLines="1"
@@ -177,10 +177,10 @@ android:clipToOutline="true">
             android:minWidth="94dp"
             android:paddingStart="12dp"
             android:paddingEnd="12dp"
-            android:backgroundTint="#F4B942"
+            android:backgroundTint="#D49A16"
             android:text="+ Add"
             android:textAllCaps="false"
-            android:textColor="#17130C"
+            android:textColor="#FFFFFF"
             android:textSize="13sp"
             android:textStyle="bold"
             android:stateListAnimator="@null"

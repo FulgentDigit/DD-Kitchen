@@ -14,12 +14,14 @@ android:background="#111111">
     android:layout_marginBottom="28dp" />
 
 <!-- Restaurant symbol -->
-<ImageView
-    android:layout_width="132dp"
-    android:layout_height="132dp"
-    android:layout_gravity="center"
-    android:src="@drawable/ic_logo"
-    android:scaleType="fitCenter"
+<TextView
+    android:layout_width="112dp"
+    android:layout_height="112dp"
+    android:gravity="center"
+    android:text="🍗"
+    android:textSize="62sp"
+    android:background="#25211A"
+    android:elevation="8dp"
     android:contentDescription="Ifeoluwa's Place restaurant logo" />
 
 <!-- Restaurant name -->
