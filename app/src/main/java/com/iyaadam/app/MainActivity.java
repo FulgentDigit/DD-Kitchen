@@ -9,15 +9,31 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import org.json.JSONArray;
+import org.json.JSONObject;
+
+import java.io.BufferedReader;
+import java.io.InputStreamReader;
+import java.net.HttpURLConnection;
+import java.net.URL;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
 public class MainActivity extends AppCompatActivity
         implements DishAdapter.OnDishClickListener {
 
+    private static final String MENU_API =
+            "https://iyaadam.uhd.com.ng/api/menu.php";
+
     private RecyclerView dishesRecycler;
     private DishAdapter adapter;
-    private List<Dish> dishes;
+    private final List<Dish> dishes = new ArrayList<>();
+
+    private final ExecutorService executor =
+            Executors.newSingleThreadExecutor();
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -27,6 +43,7 @@ public class MainActivity extends AppCompatActivity
         initializeDishes();
         setupNavigation();
         setupActionButtons();
+        loadFeaturedDishes();
     }
 
     private void initializeDishes() {
@@ -41,21 +58,158 @@ public class MainActivity extends AppCompatActivity
             return;
         }
 
-        GridLayoutManager layoutManager =
-                new GridLayoutManager(this, 2);
+        dishesRecycler.setLayoutManager(
+                new GridLayoutManager(this, 2)
+        );
 
-        dishesRecycler.setLayoutManager(layoutManager);
         dishesRecycler.setNestedScrollingEnabled(false);
         dishesRecycler.setHasFixedSize(false);
-
-        dishes = createSampleDishes();
 
         adapter = new DishAdapter(this, dishes, this);
         dishesRecycler.setAdapter(adapter);
     }
 
-    private void setupNavigation() {
+    private void loadFeaturedDishes() {
+        executor.execute(() -> {
+            HttpURLConnection connection = null;
 
+            try {
+                connection = (HttpURLConnection)
+                        new URL(MENU_API).openConnection();
+
+                connection.setRequestMethod("GET");
+                connection.setConnectTimeout(15000);
+                connection.setReadTimeout(15000);
+                connection.setRequestProperty(
+                        "Accept",
+                        "application/json"
+                );
+
+                if (connection.getResponseCode()
+                        != HttpURLConnection.HTTP_OK) {
+                    showMenuError();
+                    return;
+                }
+
+                StringBuilder response = new StringBuilder();
+
+                try (BufferedReader reader =
+                             new BufferedReader(
+                                     new InputStreamReader(
+                                             connection.getInputStream(),
+                                             StandardCharsets.UTF_8
+                                     )
+                             )) {
+
+                    String line;
+                    while ((line = reader.readLine()) != null) {
+                        response.append(line);
+                    }
+                }
+
+                JSONObject root =
+                        new JSONObject(response.toString());
+
+                if (!root.optBoolean("success", false)) {
+                    showMenuError();
+                    return;
+                }
+
+                JSONArray items = root.optJSONArray("items");
+
+                if (items == null) {
+                    showMenuError();
+                    return;
+                }
+
+                List<Dish> featured = new ArrayList<>();
+
+                for (int i = 0; i < items.length(); i++) {
+                    JSONObject item = items.optJSONObject(i);
+
+                    if (item == null) {
+                        continue;
+                    }
+
+                    int price = (int) item.optDouble("price", 0);
+                    boolean available =
+                            item.optInt("available", 1) == 1;
+
+                    String imageUrl =
+                            item.optString("image_url", "");
+
+                    if (!available || price <= 0
+                            || imageUrl.trim().isEmpty()) {
+                        continue;
+                    }
+
+                    featured.add(new Dish(
+                            item.optString(
+                                    "dish_id",
+                                    item.optString("id", String.valueOf(i))
+                            ),
+                            item.optString("name", "Menu Item"),
+                            price,
+                            item.optString("description", ""),
+                            imageUrl,
+                            item.optDouble("rating", 4.8),
+                            item.optInt("review_count", 0),
+                            item.optInt("prep_time", 30),
+                            true
+                    ));
+
+                    if (featured.size() == 8) {
+                        break;
+                    }
+                }
+
+                runOnUiThread(() -> {
+                    if (isFinishing() || isDestroyed() || adapter == null) {
+                        return;
+                    }
+
+                    dishes.clear();
+                    dishes.addAll(featured);
+                    adapter.notifyDataSetChanged();
+
+                    if (featured.isEmpty()) {
+                        Toast.makeText(
+                                MainActivity.this,
+                                "No featured meals are available right now.",
+                                Toast.LENGTH_SHORT
+                        ).show();
+                    }
+                });
+
+            } catch (Exception e) {
+                android.util.Log.e(
+                        "MainActivity",
+                        "Unable to load homepage menu",
+                        e
+                );
+                showMenuError();
+
+            } finally {
+                if (connection != null) {
+                    connection.disconnect();
+                }
+            }
+        });
+    }
+
+    private void showMenuError() {
+        runOnUiThread(() -> {
+            if (!isFinishing() && !isDestroyed()) {
+                Toast.makeText(
+                        MainActivity.this,
+                        "Unable to load meals. Please check your connection.",
+                        Toast.LENGTH_LONG
+                ).show();
+            }
+        });
+    }
+
+    private void setupNavigation() {
         setClickListener(R.id.ic_home, v ->
                 Toast.makeText(
                         MainActivity.this,
@@ -65,7 +219,6 @@ public class MainActivity extends AppCompatActivity
         );
 
         setClickListener(R.id.ic_search, v -> openMenu());
-
         setClickListener(R.id.ic_cart_nav, v -> openCart());
 
         setClickListener(R.id.ic_orders, v ->
@@ -84,20 +237,10 @@ public class MainActivity extends AppCompatActivity
     }
 
     private void setupActionButtons() {
-
-        // Hero order button
         setClickListener(R.id.btn_order_now, v -> openMenu());
-
-        // View all featured dishes
         setClickListener(R.id.btn_view_all, v -> openMenu());
-
-        // Explore Menu callout
         setClickListener(R.id.menu_callout, v -> openMenu());
-
-        // Header basket
         setClickListener(R.id.ic_cart_header, v -> openCart());
-
-        // Bottom full menu button
         setClickListener(R.id.btn_order_bottom, v -> openMenu());
     }
 
@@ -113,72 +256,11 @@ public class MainActivity extends AppCompatActivity
     }
 
     private void openMenu() {
-        startActivity(new Intent(
-                MainActivity.this,
-                MenuActivity.class
-        ));
+        startActivity(new Intent(this, MenuActivity.class));
     }
 
     private void openCart() {
-        startActivity(new Intent(
-                MainActivity.this,
-                CartActivity.class
-        ));
-    }
-
-    private List<Dish> createSampleDishes() {
-
-        List<Dish> list = new ArrayList<>();
-
-        list.add(new Dish(
-                "1", "Fufu & Ewedu", 2500,
-                "Traditional African delicacy",
-                "images", 4.7, 152, 20, true
-        ));
-
-        list.add(new Dish(
-                "2", "Jollof Rice & Chicken", 3000,
-                "Classic Nigerian taste",
-                "images8", 4.8, 198, 25, true
-        ));
-
-        list.add(new Dish(
-                "3", "Goat Meat Pepper Sauce", 3500,
-                "Tender goat in spicy sauce",
-                "images13", 4.6, 87, 30, true
-        ));
-
-        list.add(new Dish(
-                "4", "Creamy Pasta & Chicken", 3500,
-                "Rich and satisfying",
-                "images234", 4.5, 124, 15, true
-        ));
-
-        list.add(new Dish(
-                "5", "Moi Moi", 1500,
-                "Steamed bean pudding",
-                "images10", 4.4, 76, 20, true
-        ));
-
-        list.add(new Dish(
-                "6", "Pepper Soup", 2000,
-                "Hot, flavourful broth",
-                "images11", 4.3, 95, 15, true
-        ));
-
-        list.add(new Dish(
-                "7", "Pounded Yam & Egusi", 4000,
-                "Smooth yam with rich egusi soup",
-                "images13", 4.9, 213, 25, true
-        ));
-
-        list.add(new Dish(
-                "8", "Rice & Vegetables", 2200,
-                "Rice tossed with mixed vegetables",
-                "images15", 4.2, 64, 18, true
-        ));
-
-        return list;
+        startActivity(new Intent(this, CartActivity.class));
     }
 
     @Override
@@ -192,7 +274,6 @@ public class MainActivity extends AppCompatActivity
     }
 
     private void addDishToCart(Dish dish) {
-
         CartManager.getInstance().addToCart(dish);
 
         Toast.makeText(
@@ -209,5 +290,11 @@ public class MainActivity extends AppCompatActivity
         if (adapter != null) {
             adapter.notifyDataSetChanged();
         }
+    }
+
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        executor.shutdownNow();
     }
 }
