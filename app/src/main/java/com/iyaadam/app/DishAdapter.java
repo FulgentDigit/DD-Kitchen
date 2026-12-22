@@ -5,6 +5,7 @@ import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.net.Uri;
 import android.util.LruCache;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -26,7 +27,7 @@ public class DishAdapter
         extends RecyclerView.Adapter<DishAdapter.DishViewHolder> {
 
     private static final String IMAGE_BASE_URL =
-            "https://iyaadam.uhd.com.ng/uploads/";
+            "https://iyaadam.uhd.com.ng/uploads/.%20menu/";
 
     private final Context context;
     private final List<Dish> dishes;
@@ -144,12 +145,14 @@ public class DishAdapter
     }
 
     private String resolveImageUrl(String imageSource) {
+
         if (imageSource == null || imageSource.trim().isEmpty()) {
             return "";
         }
 
         imageSource = imageSource.trim();
 
+        // API already provides a complete image URL.
         if (imageSource.startsWith("https://")
                 || imageSource.startsWith("http://")) {
             return imageSource.replace(" ", "%20");
@@ -197,6 +200,7 @@ public class DishAdapter
         }
 
         imageExecutor.execute(() -> {
+
             Bitmap bitmap = downloadBitmap(imageUrl);
 
             if (bitmap != null) {
@@ -204,6 +208,7 @@ public class DishAdapter
             }
 
             imageView.post(() -> {
+
                 Object currentTag = imageView.getTag();
 
                 if (currentTag == null
@@ -223,6 +228,7 @@ public class DishAdapter
     }
 
     private Bitmap downloadBitmap(String imageUrl) {
+
         HttpURLConnection connection = null;
 
         try {
@@ -238,18 +244,19 @@ public class DishAdapter
                     "IfeoluwasPlace-Android"
             );
 
-            if (connection.getResponseCode()
-                    != HttpURLConnection.HTTP_OK) {
-                android.util.Log.e(
+            int responseCode = connection.getResponseCode();
+
+            if (responseCode != HttpURLConnection.HTTP_OK) {
+                Log.e(
                         "DishAdapter",
                         "Image HTTP error: "
-                                + connection.getResponseCode()
-                                + " - " + imageUrl
+                                + responseCode + " - " + imageUrl
                 );
                 return null;
             }
 
             try (InputStream input = connection.getInputStream()) {
+
                 BitmapFactory.Options options =
                         new BitmapFactory.Options();
 
@@ -263,14 +270,17 @@ public class DishAdapter
             }
 
         } catch (Exception e) {
-            android.util.Log.e(
+
+            Log.e(
                     "DishAdapter",
                     "Image loading failed: " + imageUrl,
                     e
             );
+
             return null;
 
         } finally {
+
             if (connection != null) {
                 connection.disconnect();
             }
