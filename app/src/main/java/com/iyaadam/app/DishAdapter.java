@@ -4,6 +4,7 @@ import android.content.Context;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.net.Uri;
+import android.util.LruCache;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -34,6 +35,8 @@ public class DishAdapter
     private final ExecutorService imageExecutor =
             Executors.newFixedThreadPool(4);
 
+    private final LruCache<String, Bitmap> imageCache;
+
     public interface OnDishClickListener {
         void onDishClick(Dish dish);
         void onAddToCart(Dish dish);
@@ -44,9 +47,20 @@ public class DishAdapter
             List<Dish> dishes,
             OnDishClickListener listener
     ) {
-        this.context = context;
+        this.context = context.getApplicationContext();
         this.dishes = dishes;
         this.listener = listener;
+
+        int cacheSize = (int) (
+                Runtime.getRuntime().maxMemory() / 1024 / 8
+        );
+
+        imageCache = new LruCache<String, Bitmap>(cacheSize) {
+            @Override
+            protected int sizeOf(String key, Bitmap bitmap) {
+                return bitmap.getByteCount() / 1024;
+            }
+        };
     }
 
     @Override
@@ -54,7 +68,7 @@ public class DishAdapter
             ViewGroup parent,
             int viewType
     ) {
-        View view = LayoutInflater.from(context).inflate(
+        View view = LayoutInflater.from(parent.getContext()).inflate(
                 R.layout.dish_card,
                 parent,
                 false
@@ -91,12 +105,6 @@ public class DishAdapter
                         dish.rating,
                         dish.reviewCount
                 )
-        );
-
-        holder.dishImage.setTag(dish.imageUrl);
-
-        holder.dishImage.setImageResource(
-                android.R.drawable.ic_menu_gallery
         );
 
         loadImage(holder.dishImage, dish.imageUrl);
@@ -136,7 +144,6 @@ public class DishAdapter
     }
 
     private String resolveImageUrl(String imageSource) {
-
         if (imageSource == null || imageSource.trim().isEmpty()) {
             return "";
         }
@@ -148,7 +155,6 @@ public class DishAdapter
             return imageSource.replace(" ", "%20");
         }
 
-        // Remove old upload directory references.
         while (imageSource.startsWith("/")) {
             imageSource = imageSource.substring(1);
         }
@@ -163,9 +169,7 @@ public class DishAdapter
             );
         }
 
-        // Encode filenames containing spaces and brackets.
-        String encodedName = Uri.encode(imageSource)
-                .replace("%2F", "/");
+        String encodedName = Uri.encode(imageSource, "/");
 
         return IMAGE_BASE_URL + encodedName;
     }
@@ -174,77 +178,41 @@ public class DishAdapter
             ImageView imageView,
             String imageSource
     ) {
-        if (imageSource == null || imageSource.trim().isEmpty()) {
+        String imageUrl = resolveImageUrl(imageSource);
+
+        imageView.setTag(imageUrl);
+        imageView.setImageResource(
+                android.R.drawable.ic_menu_gallery
+        );
+
+        if (imageUrl.isEmpty()) {
             return;
         }
 
-        String imageUrl = resolveImageUrl(imageSource);
+        Bitmap cachedBitmap = imageCache.get(imageUrl);
+
+        if (cachedBitmap != null) {
+            imageView.setImageBitmap(cachedBitmap);
+            return;
+        }
 
         imageExecutor.execute(() -> {
+            Bitmap bitmap = downloadBitmap(imageUrl);
 
-            Bitmap bitmap = null;
-            HttpURLConnection connection = null;
-            InputStream input = null;
-
-            try {
-                URL url = new URL(imageUrl);
-
-                connection = (HttpURLConnection) url.openConnection();
-                connection.setConnectTimeout(15000);
-                connection.setReadTimeout(15000);
-                connection.setRequestMethod("GET");
-                connection.setDoInput(true);
-
-                connection.connect();
-
-                if (connection.getResponseCode()
-                        == HttpURLConnection.HTTP_OK) {
-
-                    input = connection.getInputStream();
-
-                    BitmapFactory.Options options =
-                            new BitmapFactory.Options();
-
-                    options.inSampleSize = 2;
-
-                    bitmap = BitmapFactory.decodeStream(
-                            input,
-                            null,
-                            options
-                    );
-                }
-
-            } catch (Exception e) {
-                android.util.Log.e(
-                        "DishAdapter",
-                        "Image loading failed: " + imageUrl,
-                        e
-                );
-
-            } finally {
-
-                try {
-                    if (input != null) input.close();
-                } catch (Exception ignored) {}
-
-                if (connection != null) {
-                    connection.disconnect();
-                }
+            if (bitmap != null) {
+                imageCache.put(imageUrl, bitmap);
             }
 
-            Bitmap finalBitmap = bitmap;
-
             imageView.post(() -> {
-
                 Object currentTag = imageView.getTag();
 
                 if (currentTag == null
-                        || !currentTag.equals(imageSource)) {
+                        || !imageUrl.equals(currentTag)) {
                     return;
                 }
 
-                if (finalBitmap != null) {
-                    imageView.setImageBitmap(finalBitmap);
+                if (bitmap != null) {
+                    imageView.setImageBitmap(bitmap);
                 } else {
                     imageView.setImageResource(
                             android.R.drawable.ic_menu_gallery
@@ -252,6 +220,61 @@ public class DishAdapter
                 }
             });
         });
+    }
+
+    private Bitmap downloadBitmap(String imageUrl) {
+        HttpURLConnection connection = null;
+
+        try {
+            URL url = new URL(imageUrl);
+
+            connection = (HttpURLConnection) url.openConnection();
+            connection.setRequestMethod("GET");
+            connection.setConnectTimeout(15000);
+            connection.setReadTimeout(15000);
+            connection.setInstanceFollowRedirects(true);
+            connection.setRequestProperty(
+                    "User-Agent",
+                    "IfeoluwasPlace-Android"
+            );
+
+            if (connection.getResponseCode()
+                    != HttpURLConnection.HTTP_OK) {
+                android.util.Log.e(
+                        "DishAdapter",
+                        "Image HTTP error: "
+                                + connection.getResponseCode()
+                                + " - " + imageUrl
+                );
+                return null;
+            }
+
+            try (InputStream input = connection.getInputStream()) {
+                BitmapFactory.Options options =
+                        new BitmapFactory.Options();
+
+                options.inSampleSize = 2;
+
+                return BitmapFactory.decodeStream(
+                        input,
+                        null,
+                        options
+                );
+            }
+
+        } catch (Exception e) {
+            android.util.Log.e(
+                    "DishAdapter",
+                    "Image loading failed: " + imageUrl,
+                    e
+            );
+            return null;
+
+        } finally {
+            if (connection != null) {
+                connection.disconnect();
+            }
+        }
     }
 
     public static class DishViewHolder
