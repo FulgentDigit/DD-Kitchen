@@ -9,7 +9,7 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import org.json.JSONArray;
@@ -108,8 +108,10 @@ public class MenuActivity extends AppCompatActivity {
         }
 
         menuRecycler.setLayoutManager(
-                new LinearLayoutManager(this)
+                new GridLayoutManager(this, 2)
         );
+        menuRecycler.setNestedScrollingEnabled(false);
+        menuRecycler.setHasFixedSize(false);
 
         adapter = new DishAdapter(
                 this,

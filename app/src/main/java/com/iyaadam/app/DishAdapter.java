@@ -172,7 +172,7 @@ public class DishAdapter
             );
         }
 
-        String encodedName = Uri.encode(imageSource, "/");
+        String encodedName = imageSource.replace(" ", "%20");
 
         return IMAGE_BASE_URL + encodedName;
     }
