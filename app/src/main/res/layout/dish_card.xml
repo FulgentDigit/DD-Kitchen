@@ -1,193 +1,158 @@
-<?xml version="1.0" encoding="utf-8"?><LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-android:layout_width="match_parent"
-android:layout_height="wrap_content"
-android:layout_margin="7dp"
-android:orientation="vertical"
-android:background="#FFD166"
-android:elevation="7dp"
-android:clipToOutline="true">
-
-<!-- Food Image -->
-<FrameLayout
-    android:layout_width="match_parent"
-    android:layout_height="155dp">
-
-    <ImageView
-        android:id="@+id/dish_image"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:background="#F4A261"
-        android:scaleType="centerCrop"
-        android:contentDescription="Dish image" />
-
-    <!-- Gold label -->
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_gravity="top|start"
-        android:layout_margin="9dp"
-        android:paddingStart="9dp"
-        android:paddingEnd="9dp"
-        android:paddingTop="5dp"
-        android:paddingBottom="5dp"
-        android:text="IFEOLUWA'S PLACE"
-        android:textColor="#FFFFFF"
-        android:textSize="9sp"
-        android:textStyle="bold"
-        android:letterSpacing="0.08"
-        android:background="#F4B942" />
-
-    <View
-        android:layout_width="match_parent"
-        android:layout_height="45dp"
-        android:layout_gravity="bottom"
-        android:background="#66000000" />
-
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_gravity="bottom|end"
-        android:layout_margin="9dp"
-        android:text="FRESHLY PREPARED"
-        android:textColor="#FFFFFF"
-        android:textSize="9sp"
-        android:textStyle="bold" />
-
-</FrameLayout>
-
-<!-- Dish Details -->
-<LinearLayout
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
+    android:layout_margin="5dp"
     android:orientation="vertical"
-    android:padding="12dp">
+    android:background="#FFFDF7"
+    android:elevation="4dp"
+    android:clipToOutline="true">
 
-    <!-- Dish Name -->
-    <TextView
-        android:id="@+id/dish_name"
+    <FrameLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Grilled Chicken"
-        android:textColor="#123326"
-        android:textSize="16sp"
-        android:textStyle="bold"
-        android:maxLines="2"
-        android:minHeight="40dp"
-        android:ellipsize="end" />
-
-    <!-- Description -->
-    <TextView
-        android:id="@+id/dish_description"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="5dp"
-        android:text="Deliciously prepared with rich flavours."
-        android:textColor="#244B3A"
-        android:textSize="12sp"
-        android:lineSpacingExtra="2dp"
-        android:maxLines="2"
-        android:minHeight="34dp"
-        android:ellipsize="end" />
-
-    <!-- Rating and preparation time -->
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="10dp"
-        android:orientation="horizontal"
-        android:gravity="center_vertical">
-
+        android:layout_height="136dp"
+        android:background="#E6DCC8">
+        <ImageView
+            android:id="@+id/dish_image"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:scaleType="centerCrop"
+            android:adjustViewBounds="false"
+            android:contentDescription="Food photograph" />
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="36dp"
+            android:layout_gravity="bottom"
+            android:background="#55000000" />
         <TextView
-            android:id="@+id/rating"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:text="4.5 ⭐ (42)"
-            android:textColor="#06452F"
-            android:textSize="11sp"
-            android:textStyle="bold"
-            android:maxLines="1"
-            android:ellipsize="end" />
-
-        <TextView
-            android:id="@+id/prep_time"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:paddingStart="7dp"
-            android:paddingEnd="7dp"
-            android:paddingTop="5dp"
-            android:paddingBottom="5dp"
-            android:text="20 mins"
-            android:textColor="#F5E8C9"
-            android:textSize="10sp"
-            android:background="#F8E7B0"
-            android:maxLines="1" />
+            android:layout_gravity="top|start"
+            android:layout_margin="7dp"
+            android:paddingStart="8dp"
+            android:paddingEnd="8dp"
+            android:paddingTop="4dp"
+            android:paddingBottom="4dp"
+            android:text="FRESH PICK"
+            android:textColor="#082D20"
+            android:textSize="8sp"
+            android:textStyle="bold"
+            android:background="#FFD447" />
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom|end"
+            android:layout_margin="7dp"
+            android:text="MADE WITH LOVE"
+            android:textColor="#FFFFFF"
+            android:textSize="8sp"
+            android:textStyle="bold" />
+    </FrameLayout>
 
-    </LinearLayout>
-
-    <!-- Gold divider -->
-    <View
-        android:layout_width="match_parent"
-        android:layout_height="1dp"
-        android:layout_marginTop="12dp"
-        android:layout_marginBottom="10dp"
-        android:background="#D69D36" />
-
-    <!-- Price and Add to Cart -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:gravity="center_vertical">
-
-        <LinearLayout
-            android:layout_width="0dp"
+        android:orientation="vertical"
+        android:paddingStart="10dp"
+        android:paddingEnd="10dp"
+        android:paddingTop="10dp"
+        android:paddingBottom="10dp">
+        <TextView
+            android:id="@+id/dish_name"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:orientation="vertical"
-            android:gravity="center_vertical">
-
+            android:minHeight="38dp"
+            android:text="Jollof Rice &amp; Chicken"
+            android:textColor="#103B2B"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:maxLines="2"
+            android:ellipsize="end" />
+        <TextView
+            android:id="@+id/dish_description"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="3dp"
+            android:minHeight="30dp"
+            android:text="Rich flavour, freshly prepared."
+            android:textColor="#52675A"
+            android:textSize="10sp"
+            android:maxLines="2"
+            android:ellipsize="end" />
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="7dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
             <TextView
-                android:layout_width="wrap_content"
+                android:id="@+id/rating"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:text="PRICE"
-                android:textColor="#315743"
+                android:layout_weight="1"
+                android:text="4.8 ⭐"
+                android:textColor="#08734B"
                 android:textSize="9sp"
                 android:textStyle="bold"
-                android:letterSpacing="0.12" />
-
+                android:maxLines="1" />
+            <TextView
+                android:id="@+id/prep_time"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:paddingStart="6dp"
+                android:paddingEnd="6dp"
+                android:paddingTop="4dp"
+                android:paddingBottom="4dp"
+                android:text="25 mins"
+                android:textColor="#315743"
+                android:textSize="9sp"
+                android:background="#E8F2E9" />
+        </LinearLayout>
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginTop="9dp"
+            android:layout_marginBottom="8dp"
+            android:background="#E8D8A8" />
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="PRICE"
+            android:textColor="#68796C"
+            android:textSize="8sp"
+            android:textStyle="bold"
+            android:letterSpacing="0.10" />
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
             <TextView
                 android:id="@+id/dish_price"
-                android:layout_width="match_parent"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="3dp"
+                android:layout_weight="1"
+                android:layout_marginTop="2dp"
                 android:text="₦3,500"
-                android:textColor="#06452F"
-                android:textSize="18sp"
+                android:textColor="#075C3B"
+                android:textSize="16sp"
                 android:textStyle="bold"
                 android:maxLines="1"
                 android:ellipsize="end" />
-
+            <Button
+                android:id="@+id/btn_add_to_cart"
+                android:layout_width="wrap_content"
+                android:layout_height="38dp"
+                android:minWidth="0dp"
+                android:paddingStart="10dp"
+                android:paddingEnd="10dp"
+                android:backgroundTint="#08734B"
+                android:text="+ Add"
+                android:textAllCaps="false"
+                android:textColor="#FFFFFF"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:stateListAnimator="@null" />
         </LinearLayout>
-
-        <Button
-            android:id="@+id/btn_add_to_cart"
-            android:layout_width="wrap_content"
-            android:layout_height="42dp"
-            android:minWidth="94dp"
-            android:paddingStart="12dp"
-            android:paddingEnd="12dp"
-            android:backgroundTint="#06452F"
-            android:text="+ Add"
-            android:textAllCaps="false"
-            android:textColor="#FFFFFF"
-            android:textSize="13sp"
-            android:textStyle="bold"
-            android:stateListAnimator="@null"
-            android:elevation="3dp" />
-
     </LinearLayout>
-
-</LinearLayout>
-
 </LinearLayout>

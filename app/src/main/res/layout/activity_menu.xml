@@ -2,7 +2,7 @@
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#052F22"
+    android:background="#062D22"
     android:fillViewport="true"
     android:clipToPadding="false"
     android:scrollbars="none">
@@ -11,19 +11,18 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:paddingBottom="20dp">
+        android:paddingBottom="18dp">
 
-        <!-- PREMIUM HEADER -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="horizontal"
             android:gravity="center_vertical"
-            android:paddingStart="16dp"
-            android:paddingEnd="18dp"
-            android:paddingTop="18dp"
-            android:paddingBottom="18dp"
-            android:background="#06452F">
+            android:paddingStart="15dp"
+            android:paddingEnd="17dp"
+            android:paddingTop="16dp"
+            android:paddingBottom="15dp"
+            android:background="#084B36">
 
             <ImageView
                 android:id="@+id/back_btn"
@@ -41,36 +40,32 @@
                 android:layout_weight="1"
                 android:orientation="vertical"
                 android:layout_marginStart="10dp">
-
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="IFEOLUWA'S PLACE"
                     android:textColor="#FFD447"
-                    android:textSize="21sp"
+                    android:textSize="20sp"
                     android:textStyle="bold"
-                    android:letterSpacing="0.04" />
-
+                    android:letterSpacing="0.035" />
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="THE GOLDEN GRILL EXPERIENCE"
-                    android:textColor="#EAF7EF"
+                    android:layout_marginTop="3dp"
+                    android:text="FRESH FLAVOUR. BEAUTIFULLY SERVED."
+                    android:textColor="#FFFFFF"
                     android:textSize="9sp"
                     android:textStyle="bold"
-                    android:letterSpacing="0.10"
-                    android:layout_marginTop="3dp" />
-
+                    android:letterSpacing="0.08" />
             </LinearLayout>
 
             <ImageView
-                android:layout_width="42dp"
-                android:layout_height="42dp"
-                android:padding="4dp"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:padding="3dp"
                 android:src="@drawable/logo"
                 android:scaleType="fitCenter"
                 android:contentDescription="Ifeoluwa's Place logo" />
-
         </LinearLayout>
 
         <View
@@ -78,475 +73,220 @@
             android:layout_height="2dp"
             android:background="#FFD447" />
 
-        <!-- HERO BANNER -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginStart="14dp"
             android:layout_marginEnd="14dp"
-            android:layout_marginTop="18dp"
+            android:layout_marginTop="16dp"
             android:orientation="vertical"
-            android:padding="22dp"
+            android:padding="20dp"
             android:background="#0B6041"
             android:elevation="5dp">
-
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="🔥  MADE FRESH. SERVED HOT."
+                android:text="THE GOOD FOOD COLLECTION"
                 android:textColor="#FFD447"
                 android:textSize="10sp"
                 android:textStyle="bold"
-                android:letterSpacing="0.10" />
-
+                android:letterSpacing="0.12" />
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:text="CRISPY.\nJUICY.\nIRRESISTIBLE."
+                android:layout_marginTop="8dp"
+                android:text="Find your\nnext favourite."
                 android:textColor="#FFFFFF"
-                android:textSize="34sp"
-                android:fontFamily="sans"
+                android:textSize="31sp"
                 android:textStyle="bold"
-                android:lineSpacingMultiplier="0.94" />
-
+                android:lineSpacingMultiplier="0.96" />
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:text="Your next favourite meal is waiting. Discover great flavour at Ifeoluwa's Place"
-                android:textColor="#EAF7EF"
-                android:textSize="14sp"
-                android:lineSpacingExtra="4dp" />
-
+                android:layout_marginTop="8dp"
+                android:text="Explore delicious meals prepared fresh and served with care."
+                android:textColor="#E5F4EA"
+                android:textSize="13sp"
+                android:lineSpacingExtra="3dp" />
             <TextView
                 android:id="@+id/menu_explore_btn"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="18dp"
-                android:paddingStart="20dp"
-                android:paddingEnd="20dp"
-                android:paddingTop="13dp"
-                android:paddingBottom="13dp"
-                android:text="EXPLORE OUR MENU  →"
-                android:textColor="#17130B"
-                android:textSize="12sp"
+                android:layout_marginTop="15dp"
+                android:paddingStart="17dp"
+                android:paddingEnd="17dp"
+                android:paddingTop="11dp"
+                android:paddingBottom="11dp"
+                android:text="BROWSE THE MENU  ↓"
+                android:textColor="#092D20"
+                android:textSize="11sp"
                 android:textStyle="bold"
                 android:background="#FFD447"
                 android:clickable="true"
                 android:focusable="true" />
-
             <TextView
                 android:id="@+id/restaurant_name"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
+                android:layout_marginTop="14dp"
                 android:text="Ifeoluwa's Place"
                 android:textColor="#FFD447"
                 android:textSize="12sp"
                 android:textStyle="bold" />
-
             <TextView
                 android:id="@+id/restaurant_address"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="5dp"
-                android:text="📍 54 Abeokuta Road, Folagbade Street, Ijebu Ode 120261, Ogun State, Nigeria"
-                android:textColor="#D9F0E4"
-                android:textSize="11sp"
-                android:lineSpacingExtra="3dp" />
-
+                android:layout_marginTop="4dp"
+                android:text="54 Abeokuta Road, Folagbade Street, Ijebu Ode 120261, Ogun State, Nigeria"
+                android:textColor="#E5F4EA"
+                android:textSize="10sp" />
             <TextView
                 android:id="@+id/menu_status"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
+                android:layout_marginTop="8dp"
                 android:text="Freshly prepared. Made with love."
                 android:textColor="#FFD447"
-                android:textSize="12sp"
+                android:textSize="11sp"
                 android:textStyle="bold" />
-
         </LinearLayout>
 
-        <!-- SECTION TITLE -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:paddingStart="18dp"
-            android:paddingEnd="18dp"
-            android:paddingTop="26dp"
-            android:paddingBottom="12dp">
-
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp"
+            android:paddingTop="23dp"
+            android:paddingBottom="10dp">
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="WHAT ARE YOU CRAVING?"
                 android:textColor="#FFFFFF"
-                android:textSize="21sp"
-                android:textStyle="bold"
-                android:letterSpacing="0.01" />
-
+                android:textSize="20sp"
+                android:textStyle="bold" />
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="5dp"
-                android:text="Choose your flavour. Make it a great meal."
-                android:textColor="#D9F0E4"
+                android:layout_marginTop="4dp"
+                android:text="Tap a category, then choose your meal."
+                android:textColor="#CBE5D6"
                 android:textSize="12sp" />
-
         </LinearLayout>
 
-        <!-- CATEGORY FILTERS -->
         <HorizontalScrollView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:scrollbars="none"
-            android:clipToPadding="false"
             android:paddingStart="12dp"
-            android:paddingEnd="12dp">
-
+            android:paddingEnd="12dp"
+            android:scrollbars="none"
+            android:clipToPadding="false">
             <LinearLayout
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
                 android:paddingBottom="8dp">
-
-                <Button
-                    android:id="@+id/category_all"
-                    android:layout_width="wrap_content"
-                    android:layout_height="44dp"
-                    android:minWidth="0dp"
-                    android:text="ALL"
-                    android:textColor="#17130B"
-                    android:textSize="11sp"
-                    android:textStyle="bold"
-                    android:backgroundTint="#FFD447"
-                    android:paddingStart="18dp"
-                    android:paddingEnd="18dp"
-                    android:stateListAnimator="@null" />
-
-                <Button
-                    android:id="@+id/category_african"
-                    android:layout_width="wrap_content"
-                    android:layout_height="44dp"
-                    android:layout_marginStart="8dp"
-                    android:minWidth="0dp"
-                    android:text="AFRICAN"
-                    android:textColor="#FFFFFF"
-                    android:textSize="11sp"
-                    android:textStyle="bold"
-                    android:backgroundTint="#087E8B"
-                    android:paddingStart="14dp"
-                    android:paddingEnd="14dp"
-                    android:stateListAnimator="@null" />
-
-                <Button
-                    android:id="@+id/category_continental"
-                    android:layout_width="wrap_content"
-                    android:layout_height="44dp"
-                    android:layout_marginStart="8dp"
-                    android:minWidth="0dp"
-                    android:text="CONTINENTAL"
-                    android:textColor="#FFFFFF"
-                    android:textSize="11sp"
-                    android:textStyle="bold"
-                    android:backgroundTint="#087E8B"
-                    android:paddingStart="14dp"
-                    android:paddingEnd="14dp"
-                    android:stateListAnimator="@null" />
-
-                <Button
-                    android:id="@+id/category_grills"
-                    android:layout_width="wrap_content"
-                    android:layout_height="44dp"
-                    android:layout_marginStart="8dp"
-                    android:minWidth="0dp"
-                    android:text="GRILLS"
-                    android:textColor="#FFFFFF"
-                    android:textSize="11sp"
-                    android:textStyle="bold"
-                    android:backgroundTint="#087E8B"
-                    android:paddingStart="14dp"
-                    android:paddingEnd="14dp"
-                    android:stateListAnimator="@null" />
-
-                <Button
-                    android:id="@+id/category_rice"
-                    android:layout_width="wrap_content"
-                    android:layout_height="44dp"
-                    android:layout_marginStart="8dp"
-                    android:minWidth="0dp"
-                    android:text="RICE"
-                    android:textColor="#FFFFFF"
-                    android:textSize="11sp"
-                    android:textStyle="bold"
-                    android:backgroundTint="#087E8B"
-                    android:paddingStart="14dp"
-                    android:paddingEnd="14dp"
-                    android:stateListAnimator="@null" />
-
-                <Button
-                    android:id="@+id/category_soups"
-                    android:layout_width="wrap_content"
-                    android:layout_height="44dp"
-                    android:layout_marginStart="8dp"
-                    android:minWidth="0dp"
-                    android:text="SOUPS"
-                    android:textColor="#FFFFFF"
-                    android:textSize="11sp"
-                    android:textStyle="bold"
-                    android:backgroundTint="#087E8B"
-                    android:paddingStart="14dp"
-                    android:paddingEnd="14dp"
-                    android:stateListAnimator="@null" />
-
+                <Button android:id="@+id/category_all" android:layout_width="wrap_content" android:layout_height="42dp" android:minWidth="0dp" android:text="ALL" android:textColor="#092D20" android:textSize="10sp" android:textStyle="bold" android:backgroundTint="#FFD447" android:paddingStart="17dp" android:paddingEnd="17dp" android:stateListAnimator="@null" />
+                <Button android:id="@+id/category_african" android:layout_width="wrap_content" android:layout_height="42dp" android:layout_marginStart="7dp" android:minWidth="0dp" android:text="AFRICAN" android:textColor="#FFFFFF" android:textSize="10sp" android:textStyle="bold" android:backgroundTint="#087E8B" android:paddingStart="14dp" android:paddingEnd="14dp" android:stateListAnimator="@null" />
+                <Button android:id="@+id/category_continental" android:layout_width="wrap_content" android:layout_height="42dp" android:layout_marginStart="7dp" android:minWidth="0dp" android:text="CONTINENTAL" android:textColor="#FFFFFF" android:textSize="10sp" android:textStyle="bold" android:backgroundTint="#087E8B" android:paddingStart="14dp" android:paddingEnd="14dp" android:stateListAnimator="@null" />
+                <Button android:id="@+id/category_grills" android:layout_width="wrap_content" android:layout_height="42dp" android:layout_marginStart="7dp" android:minWidth="0dp" android:text="GRILLS" android:textColor="#FFFFFF" android:textSize="10sp" android:textStyle="bold" android:backgroundTint="#087E8B" android:paddingStart="14dp" android:paddingEnd="14dp" android:stateListAnimator="@null" />
+                <Button android:id="@+id/category_rice" android:layout_width="wrap_content" android:layout_height="42dp" android:layout_marginStart="7dp" android:minWidth="0dp" android:text="RICE" android:textColor="#FFFFFF" android:textSize="10sp" android:textStyle="bold" android:backgroundTint="#087E8B" android:paddingStart="14dp" android:paddingEnd="14dp" android:stateListAnimator="@null" />
+                <Button android:id="@+id/category_soups" android:layout_width="wrap_content" android:layout_height="42dp" android:layout_marginStart="7dp" android:minWidth="0dp" android:text="SOUPS" android:textColor="#FFFFFF" android:textSize="10sp" android:textStyle="bold" android:backgroundTint="#087E8B" android:paddingStart="14dp" android:paddingEnd="14dp" android:stateListAnimator="@null" />
             </LinearLayout>
         </HorizontalScrollView>
 
-        <!-- MENU LIST HEADING -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:orientation="horizontal"
             android:gravity="center_vertical"
-            android:paddingStart="18dp"
-            android:paddingEnd="18dp"
-            android:paddingTop="18dp"
-            android:paddingBottom="12dp">
-
-            <LinearLayout
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp"
+            android:paddingTop="13dp"
+            android:paddingBottom="10dp">
+            <TextView
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:orientation="vertical">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="THE MENU"
-                    android:textColor="#FFD447"
-                    android:textSize="10sp"
-                    android:textStyle="bold"
-                    android:letterSpacing="0.15" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="4dp"
-                    android:text="Made for your appetite."
-                    android:textColor="#FFFFFF"
-                    android:textSize="18sp"
-                    android:textStyle="bold" />
-
-            </LinearLayout>
-
+                android:text="OUR MENU"
+                android:textColor="#FFD447"
+                android:textSize="17sp"
+                android:textStyle="bold"
+                android:letterSpacing="0.05" />
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="FRESH • TASTY • LOCAL"
-                android:textColor="#D9F0E4"
-                android:textSize="9sp"
+                android:text="TWO DELICIOUS PICKS PER ROW"
+                android:textColor="#CBE5D6"
+                android:textSize="8sp"
                 android:textStyle="bold" />
-
         </LinearLayout>
 
-        <!-- MENU RECYCLER -->
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/menu_recycler"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:nestedScrollingEnabled="false"
-            android:paddingStart="10dp"
-            android:paddingEnd="10dp"
+            android:paddingStart="5dp"
+            android:paddingEnd="5dp"
             android:paddingBottom="12dp"
             android:clipToPadding="false"
             android:overScrollMode="never" />
 
-        <!-- CUSTOM ORDER PANEL -->
         <LinearLayout
             android:id="@+id/custom_order_btn"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginStart="14dp"
-            android:layout_marginEnd="14dp"
-            android:layout_marginTop="20dp"
+            android:layout_marginStart="13dp"
+            android:layout_marginEnd="13dp"
+            android:layout_marginTop="15dp"
             android:layout_marginBottom="18dp"
             android:orientation="horizontal"
             android:gravity="center_vertical"
-            android:padding="18dp"
+            android:padding="16dp"
             android:background="#0B6041"
             android:clickable="true"
             android:focusable="true"
             android:elevation="4dp">
-
             <TextView
-                android:layout_width="54dp"
-                android:layout_height="54dp"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
                 android:gravity="center"
-                android:text="🎙️"
-                android:textSize="28sp"
+                android:text="🍲"
+                android:textSize="25sp"
                 android:background="#087E8B" />
-
             <LinearLayout
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:orientation="vertical"
-                android:layout_marginStart="14dp">
-
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="YOUR MEAL, YOUR WAY"
-                    android:textColor="#FFD447"
-                    android:textSize="10sp"
-                    android:textStyle="bold"
-                    android:letterSpacing="0.07" />
-
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="5dp"
-                    android:text="Can't find what you want?"
-                    android:textColor="#FFFFFF"
-                    android:textSize="16sp"
-                    android:textStyle="bold" />
-
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="5dp"
-                    android:text="Request a custom meal using text or voice."
-                    android:textColor="#D9F0E4"
-                    android:textSize="12sp"
-                    android:lineSpacingExtra="2dp" />
-
+                android:layout_marginStart="12dp">
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="YOUR MEAL, YOUR WAY" android:textColor="#FFD447" android:textSize="10sp" android:textStyle="bold" />
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="Want something special?" android:textColor="#FFFFFF" android:textSize="15sp" android:textStyle="bold" />
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="Request a custom meal by text or voice." android:textColor="#D9F0E4" android:textSize="11sp" />
             </LinearLayout>
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="8dp"
-                android:text="›"
-                android:textColor="#FFD447"
-                android:textSize="32sp"
-                android:textStyle="bold" />
-
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="›" android:textColor="#FFD447" android:textSize="30sp" android:textStyle="bold" />
         </LinearLayout>
 
-        <!-- RESTAURANT FOOTER -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:paddingStart="22dp"
-            android:paddingEnd="22dp"
-            android:paddingTop="26dp"
+            android:paddingStart="20dp"
+            android:paddingEnd="20dp"
+            android:paddingTop="22dp"
             android:paddingBottom="24dp"
-            android:background="#03271D">
-
-            <ImageView
-                android:layout_width="72dp"
-                android:layout_height="72dp"
-                android:layout_gravity="center_horizontal"
-                android:src="@drawable/logo"
-                android:scaleType="fitCenter"
-                android:contentDescription="Ifeoluwa's Place logo" />
-
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
-                android:gravity="center"
-                android:text="IFEOLUWA'S PLACE"
-                android:textColor="#FFD447"
-                android:textSize="22sp"
-                android:textStyle="bold"
-                android:letterSpacing="0.06" />
-
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="6dp"
-                android:gravity="center"
-                android:text="Delicious Meals. Great Moments. Made with Love."
-                android:textColor="#EAF7EF"
-                android:textSize="12sp"
-                android:lineSpacingExtra="3dp" />
-
-            <View
-                android:layout_width="54dp"
-                android:layout_height="3dp"
-                android:layout_gravity="center"
-                android:layout_marginTop="18dp"
-                android:background="#FFD447" />
-
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="18dp"
-                android:text="📍  FIND US"
-                android:textColor="#FFD447"
-                android:textSize="11sp"
-                android:textStyle="bold"
-                android:letterSpacing="0.08" />
-
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="7dp"
-                android:text="54 Abeokuta Road, Folagbade Street, Ijebu Ode 120261, Ogun State, Nigeria"
-                android:textColor="#EAF7EF"
-                android:textSize="13sp"
-                android:lineSpacingExtra="4dp" />
-
-            <TextView
-                android:id="@+id/whatsapp_btn"
-                android:layout_width="match_parent"
-                android:layout_height="52dp"
-                android:layout_marginTop="20dp"
-                android:gravity="center"
-                android:text="💬   CHAT WITH US ON WHATSAPP"
-                android:textColor="#FFFFFF"
-                android:textSize="12sp"
-                android:textStyle="bold"
-                android:letterSpacing="0.03"
-                android:background="#168653"
-                android:clickable="true"
-                android:focusable="true" />
-
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
-                android:gravity="center"
-                android:text="+234 706 188 9237"
-                android:textColor="#FFD447"
-                android:textSize="14sp"
-                android:textStyle="bold" />
-
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="22dp"
-                android:gravity="center"
-                android:text="A BETTER BITE. A BETTER EXPERIENCE."
-                android:textColor="#B7D7C5"
-                android:textSize="9sp"
-                android:textStyle="bold"
-                android:letterSpacing="0.08" />
-
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:gravity="center"
-                android:text="Developed by Fulgent Digital Clinic"
-                android:textColor="#A7C6B5"
-                android:textSize="10sp" />
-
+            android:background="#03251B">
+            <ImageView android:layout_width="66dp" android:layout_height="66dp" android:layout_gravity="center_horizontal" android:src="@drawable/logo" android:scaleType="fitCenter" android:contentDescription="Ifeoluwa's Place logo" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:gravity="center" android:text="IFEOLUWA'S PLACE" android:textColor="#FFD447" android:textSize="20sp" android:textStyle="bold" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="5dp" android:gravity="center" android:text="Delicious meals. Great moments. Made with love." android:textColor="#EAF7EF" android:textSize="11sp" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="17dp" android:text="54 Abeokuta Road, Folagbade Street, Ijebu Ode 120261, Ogun State, Nigeria" android:textColor="#D9F0E4" android:textSize="11sp" android:gravity="center" />
+            <TextView android:id="@+id/whatsapp_btn" android:layout_width="match_parent" android:layout_height="50dp" android:layout_marginTop="16dp" android:gravity="center" android:text="CHAT WITH US ON WHATSAPP" android:textColor="#FFFFFF" android:textSize="12sp" android:textStyle="bold" android:background="#168653" android:clickable="true" android:focusable="true" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="9dp" android:gravity="center" android:text="+234 706 188 9237" android:textColor="#FFD447" android:textSize="14sp" android:textStyle="bold" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="17dp" android:gravity="center" android:text="A BETTER BITE. A BETTER EXPERIENCE." android:textColor="#B7D7C5" android:textSize="9sp" android:textStyle="bold" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:gravity="center" android:text="Developed by Fulgent Digital Clinic" android:textColor="#A7C6B5" android:textSize="10sp" />
         </LinearLayout>
-
     </LinearLayout>
-
 </ScrollView>
