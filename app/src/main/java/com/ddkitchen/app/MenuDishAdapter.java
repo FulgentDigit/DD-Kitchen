@@ -1,6 +1,5 @@
 package com.ddkitchen.app;
 
-import android.content.Context;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.util.LruCache;
@@ -30,7 +29,6 @@ public class MenuDishAdapter extends RecyclerView.Adapter<MenuDishAdapter.DishVi
     private final DishAdapter.OnDishClickListener listener;
 
     private final ExecutorService executor = Executors.newFixedThreadPool(4);
-
     private final android.os.Handler mainHandler =
             new android.os.Handler(android.os.Looper.getMainLooper());
 
@@ -42,22 +40,12 @@ public class MenuDishAdapter extends RecyclerView.Adapter<MenuDishAdapter.DishVi
                 }
             };
 
-    // Existing constructor
     public MenuDishAdapter(
             List<Dish> dishes,
             DishAdapter.OnDishClickListener listener
     ) {
         this.dishes = dishes;
         this.listener = listener;
-    }
-
-    // Added constructor to support MenuActivity's three-argument call
-    public MenuDishAdapter(
-            Context context,
-            List<Dish> dishes,
-            DishAdapter.OnDishClickListener listener
-    ) {
-        this(dishes, listener);
     }
 
     @NonNull
@@ -80,7 +68,6 @@ public class MenuDishAdapter extends RecyclerView.Adapter<MenuDishAdapter.DishVi
         Dish dish = dishes.get(position);
 
         holder.name.setText(dish.name == null ? "" : dish.name);
-
         holder.description.setText(
                 dish.description == null ? "" : dish.description
         );
@@ -99,7 +86,6 @@ public class MenuDishAdapter extends RecyclerView.Adapter<MenuDishAdapter.DishVi
 
         holder.addButton.setEnabled(dish.available);
         holder.addButton.setAlpha(dish.available ? 1f : 0.5f);
-
         holder.addButton.setText(
                 dish.available ? "ADD TO BASKET" : "UNAVAILABLE"
         );
@@ -120,7 +106,6 @@ public class MenuDishAdapter extends RecyclerView.Adapter<MenuDishAdapter.DishVi
     }
 
     private void loadImage(String imagePath, ImageView imageView) {
-
         imageView.setImageResource(R.drawable.logo);
 
         if (imagePath == null || imagePath.trim().isEmpty()) {
@@ -128,7 +113,6 @@ public class MenuDishAdapter extends RecyclerView.Adapter<MenuDishAdapter.DishVi
         }
 
         String imageUrl = resolveImageUrl(imagePath);
-
         Bitmap cachedBitmap = imageCache.get(imageUrl);
 
         if (cachedBitmap != null) {
@@ -139,15 +123,12 @@ public class MenuDishAdapter extends RecyclerView.Adapter<MenuDishAdapter.DishVi
         imageView.setTag(imageUrl);
 
         executor.execute(() -> {
-
             Bitmap bitmap = downloadImage(imageUrl);
 
             if (bitmap != null) {
-
                 imageCache.put(imageUrl, bitmap);
 
                 mainHandler.post(() -> {
-
                     Object tag = imageView.getTag();
 
                     if (imageUrl.equals(tag)) {
@@ -159,12 +140,9 @@ public class MenuDishAdapter extends RecyclerView.Adapter<MenuDishAdapter.DishVi
     }
 
     private String resolveImageUrl(String path) {
-
         String cleaned = path.trim();
 
-        if (cleaned.startsWith("http://")
-                || cleaned.startsWith("https://")) {
-
+        if (cleaned.startsWith("http://") || cleaned.startsWith("https://")) {
             return cleaned.replace(" ", "%20");
         }
 
@@ -173,7 +151,6 @@ public class MenuDishAdapter extends RecyclerView.Adapter<MenuDishAdapter.DishVi
         }
 
         if (cleaned.startsWith("uploads/")) {
-
             return "https://iyaadam.uhd.com.ng/" +
                     cleaned.replace(" ", "%20");
         }
@@ -182,39 +159,26 @@ public class MenuDishAdapter extends RecyclerView.Adapter<MenuDishAdapter.DishVi
     }
 
     private Bitmap downloadImage(String imageUrl) {
-
         HttpURLConnection connection = null;
 
         try {
-
             URL url = new URL(imageUrl);
-
             connection = (HttpURLConnection) url.openConnection();
-
             connection.setConnectTimeout(10000);
             connection.setReadTimeout(15000);
             connection.setRequestMethod("GET");
             connection.setDoInput(true);
-
             connection.connect();
 
             if (connection.getResponseCode() == HttpURLConnection.HTTP_OK) {
-
                 try (InputStream input = connection.getInputStream()) {
                     return BitmapFactory.decodeStream(input);
                 }
             }
-
         } catch (Exception e) {
-
-            android.util.Log.e(
-                    "MenuDishAdapter",
-                    "Image loading failed: " + imageUrl,
-                    e
-            );
-
+            android.util.Log.e("MenuDishAdapter",
+                    "Image loading failed: " + imageUrl, e);
         } finally {
-
             if (connection != null) {
                 connection.disconnect();
             }
@@ -239,7 +203,6 @@ public class MenuDishAdapter extends RecyclerView.Adapter<MenuDishAdapter.DishVi
         Button addButton;
 
         public DishViewHolder(@NonNull View itemView) {
-
             super(itemView);
 
             image = itemView.findViewById(R.id.dish_image);
