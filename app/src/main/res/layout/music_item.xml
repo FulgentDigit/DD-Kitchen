@@ -3,46 +3,57 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:orientation="horizontal"
-    android:padding="12dp"
-    android:background="@color/white"
-    android:layout_margin="4dp">
+    android:gravity="center_vertical"
+    android:padding="10dp"
+    android:layout_marginBottom="7dp"
+    android:background="@drawable/music_playlist_item"
+    android:foreground="?attr/selectableItemBackground"
+    android:minHeight="76dp">
 
-    <!-- Thumbnail -->
     <ImageView
         android:id="@+id/music_thumbnail"
-        android:layout_width="60dp"
-        android:layout_height="60dp"
-        android:background="@color/gold"
+        android:layout_width="54dp"
+        android:layout_height="54dp"
+        android:background="@drawable/music_art_frame"
+        android:padding="2dp"
         android:scaleType="centerCrop"
-        android:contentDescription="Music thumbnail" />
+        android:contentDescription="Track artwork" />
 
-    <!-- Info -->
     <LinearLayout
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_weight="1"
         android:layout_marginStart="12dp"
-        android:orientation="vertical"
-        android:gravity="center_vertical">
-
+        android:orientation="vertical">
         <TextView
             android:id="@+id/music_title"
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Song Title"
+            android:text="Song title"
+            android:textColor="#FFFFFF"
             android:textSize="14sp"
             android:textStyle="bold"
-            android:textColor="@color/header_green" />
-
+            android:maxLines="1"
+            android:ellipsize="end" />
         <TextView
             android:id="@+id/music_artist"
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Artist Name"
+            android:text="Artist name"
+            android:textColor="#D4E4DA"
             android:textSize="12sp"
-            android:textColor="@color/black"
+            android:maxLines="1"
+            android:ellipsize="end"
             android:layout_marginTop="4dp" />
-
     </LinearLayout>
 
+    <ImageView
+        android:layout_width="34dp"
+        android:layout_height="34dp"
+        android:layout_marginStart="8dp"
+        android:padding="8dp"
+        android:background="@drawable/music_round_button"
+        android:src="@android:drawable/ic_media_play"
+        android:tint="#F8C64E"
+        android:contentDescription="Play this track" />
 </LinearLayout>

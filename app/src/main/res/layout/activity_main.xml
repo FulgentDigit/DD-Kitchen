@@ -1,22 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
-<FrameLayout
+<LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
-
-    <!-- Fixed background: remains stationary while homepage content scrolls -->
-    <ImageView
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:src="@drawable/background"
-        android:scaleType="centerCrop"
-        android:contentDescription="Restaurant background"
-        android:importantForAccessibility="no" />
-
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:orientation="vertical">
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#052F22">
 
     <ScrollView
         android:id="@+id/home_scroll"
@@ -31,7 +19,7 @@
             android:layout_height="wrap_content"
             android:orientation="vertical"
             android:paddingBottom="25dp"
-            android:background="#B8052F22">
+            android:background="#052F22">
 
             <!-- BRAND HEADER -->
             <LinearLayout
@@ -46,7 +34,7 @@
                     android:id="@+id/header_logo"
                     android:layout_width="66dp"
                     android:layout_height="66dp"
-                    android:src="@drawable/ifeoluwa"
+                    android:src="@drawable/logo"
                     android:scaleType="fitCenter"
                     android:contentDescription="Ifeoluwa's Place logo"/>
 
@@ -228,7 +216,7 @@
                     android:id="@+id/menu_callout_logo"
                     android:layout_width="48dp"
                     android:layout_height="48dp"
-                    android:src="@drawable/ifeoluwa"
+                    android:src="@drawable/logo"
                     android:scaleType="fitCenter"
                     android:background="#0E7650"
                     android:padding="4dp"
@@ -508,12 +496,11 @@
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/dishes_recycler"
                 android:layout_width="match_parent"
-                android:layout_height="390dp"
-                android:layout_marginStart="4dp"
-                android:layout_marginEnd="4dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:layout_marginEnd="10dp"
                 android:layout_marginTop="12dp"
                 android:nestedScrollingEnabled="false"
-                android:overScrollMode="never"
                 android:clipToPadding="false"
                 android:paddingBottom="10dp"/>
 
@@ -575,7 +562,7 @@
                 <ImageView
                     android:layout_width="76dp"
                     android:layout_height="65dp"
-                    android:src="@drawable/ifeoluwa"
+                    android:src="@drawable/logo"
                     android:scaleType="fitCenter"
                     android:contentDescription="Ifeoluwa's Place logo"/>
 
@@ -754,5 +741,3 @@
     </LinearLayout>
 
 </LinearLayout>
-
-</FrameLayout>
