@@ -4,7 +4,6 @@ import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
 import android.view.View;
-import android.widget.Button;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -28,11 +27,9 @@ import java.util.concurrent.Executors;
 
 public class MenuActivity extends AppCompatActivity {
 
-    // Ifeoluwa's Place now uses the existing IyaAdam Kitchen menu API
     private static final String MENU_API =
             "https://iyaadam.uhd.com.ng/api/menu.php";
 
-    // Ifeoluwa's Place WhatsApp number
     private static final String WHATSAPP_NUMBER =
             "2347061889237";
 
@@ -66,10 +63,7 @@ public class MenuActivity extends AppCompatActivity {
         setupButtons();
         updateBranding();
 
-        // Display fallback dishes immediately.
         loadLocalMenu();
-
-        // Replace fallback dishes with live API menu when available.
         loadMenuFromServer();
     }
 
@@ -91,9 +85,7 @@ public class MenuActivity extends AppCompatActivity {
         }
 
         if (menuStatus != null) {
-            menuStatus.setText(
-                    "Freshly prepared. Made with love."
-            );
+            menuStatus.setText("MENU");
         }
     }
 
@@ -110,6 +102,7 @@ public class MenuActivity extends AppCompatActivity {
         menuRecycler.setLayoutManager(
                 new GridLayoutManager(this, 2)
         );
+
         menuRecycler.setNestedScrollingEnabled(false);
         menuRecycler.setHasFixedSize(false);
 
@@ -166,7 +159,6 @@ public class MenuActivity extends AppCompatActivity {
                         MenuActivity.this,
                         CustomOrderActivity.class
                 );
-
                 startActivity(intent);
             });
         }
@@ -178,18 +170,40 @@ public class MenuActivity extends AppCompatActivity {
                     )
             );
         }
+
+        View basketButton = findViewById(R.id.menu_basket_btn);
+
+        if (basketButton != null) {
+            basketButton.setOnClickListener(v ->
+                    openCart()
+            );
+        }
     }
 
-    private void setCategoryClick(
-            int viewId,
-            String category
-    ) {
-        Button button = findViewById(viewId);
+    // IMPORTANT: Category views in activity_menu.xml are TextViews,
+    // not Buttons. This fixes the ClassCastException.
+    private void setCategoryClick(int viewId, String category) {
+        TextView categoryView = findViewById(viewId);
 
-        if (button != null) {
-            button.setOnClickListener(v ->
+        if (categoryView != null) {
+            categoryView.setOnClickListener(v ->
                     showCategory(category)
             );
+        }
+    }
+
+    private void openCart() {
+        try {
+            startActivity(new Intent(
+                    MenuActivity.this,
+                    CartActivity.class
+            ));
+        } catch (Exception e) {
+            Toast.makeText(
+                    this,
+                    "Unable to open basket.",
+                    Toast.LENGTH_SHORT
+            ).show();
         }
     }
 
@@ -276,8 +290,7 @@ public class MenuActivity extends AppCompatActivity {
             try {
                 URL url = new URL(MENU_API);
 
-                connection = (HttpURLConnection)
-                        url.openConnection();
+                connection = (HttpURLConnection) url.openConnection();
 
                 connection.setRequestMethod("GET");
                 connection.setConnectTimeout(15000);
@@ -287,23 +300,19 @@ public class MenuActivity extends AppCompatActivity {
                         "application/json"
                 );
 
-                int responseCode =
-                        connection.getResponseCode();
+                int responseCode = connection.getResponseCode();
 
                 if (responseCode != HttpURLConnection.HTTP_OK) {
                     return;
                 }
 
-                StringBuilder response =
-                        new StringBuilder();
+                StringBuilder response = new StringBuilder();
 
-                try (BufferedReader reader =
-                             new BufferedReader(
-                                     new InputStreamReader(
-                                             connection.getInputStream(),
-                                             StandardCharsets.UTF_8
-                                     )
-                             )) {
+                try (BufferedReader reader = new BufferedReader(
+                        new InputStreamReader(
+                                connection.getInputStream(),
+                                StandardCharsets.UTF_8
+                        ))) {
 
                     String line;
 
@@ -319,20 +328,17 @@ public class MenuActivity extends AppCompatActivity {
                     return;
                 }
 
-                JSONArray items =
-                        root.optJSONArray("items");
+                JSONArray items = root.optJSONArray("items");
 
                 if (items == null || items.length() == 0) {
                     return;
                 }
 
-                List<Dish> serverDishes =
-                        new ArrayList<>();
+                List<Dish> serverDishes = new ArrayList<>();
 
                 for (int i = 0; i < items.length(); i++) {
 
-                    JSONObject item =
-                            items.optJSONObject(i);
+                    JSONObject item = items.optJSONObject(i);
 
                     if (item == null) {
                         continue;
@@ -340,22 +346,15 @@ public class MenuActivity extends AppCompatActivity {
 
                     String dishId = item.optString(
                             "dish_id",
-                            item.optString(
-                                    "id",
-                                    String.valueOf(i)
-                            )
+                            item.optString("id", String.valueOf(i))
                     );
 
-                    String name =
-                            item.optString("name", "Dish");
+                    String name = item.optString("name", "Dish");
 
                     String description =
                             item.optString("description", "");
 
-                    int price = (int) item.optDouble(
-                            "price",
-                            0
-                    );
+                    int price = (int) item.optDouble("price", 0);
 
                     String imageUrl =
                             item.optString("image_url", "");
@@ -395,7 +394,7 @@ public class MenuActivity extends AppCompatActivity {
 
                 runOnUiThread(() -> {
 
-                    if (adapter == null) {
+                    if (isFinishing() || isDestroyed() || adapter == null) {
                         return;
                     }
 
@@ -406,16 +405,10 @@ public class MenuActivity extends AppCompatActivity {
                     displayedDishes.addAll(serverDishes);
 
                     adapter.notifyDataSetChanged();
-
-                    if (menuStatus != null) {
-                        menuStatus.setText(
-                                "Explore our freshly prepared menu."
-                        );
-                    }
                 });
 
             } catch (Exception ignored) {
-                // The local fallback menu remains available.
+                // Keep the local fallback menu if the server is unavailable.
             } finally {
                 if (connection != null) {
                     connection.disconnect();
@@ -432,15 +425,14 @@ public class MenuActivity extends AppCompatActivity {
 
         displayedDishes.clear();
 
-        if (category == null
-                || category.equalsIgnoreCase("All")) {
+        if (category == null ||
+                category.equalsIgnoreCase("All")) {
 
             displayedDishes.addAll(allDishes);
 
         } else {
 
             for (Dish dish : allDishes) {
-
                 if (matchesCategory(dish, category)) {
                     displayedDishes.add(dish);
                 }
@@ -458,17 +450,13 @@ public class MenuActivity extends AppCompatActivity {
         }
     }
 
-    private boolean matchesCategory(
-            Dish dish,
-            String category
-    ) {
+    private boolean matchesCategory(Dish dish, String category) {
 
         String name = dish.name == null
                 ? ""
                 : dish.name.toLowerCase(Locale.ROOT);
 
-        String search =
-                category.toLowerCase(Locale.ROOT);
+        String search = category.toLowerCase(Locale.ROOT);
 
         switch (search) {
 
@@ -532,7 +520,6 @@ public class MenuActivity extends AppCompatActivity {
             startActivity(intent);
 
         } catch (Exception e) {
-
             Toast.makeText(
                     this,
                     "Unable to open WhatsApp. Please try again.",
@@ -544,7 +531,6 @@ public class MenuActivity extends AppCompatActivity {
     @Override
     protected void onDestroy() {
         super.onDestroy();
-
         executor.shutdownNow();
     }
 }
