@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="#241510">
@@ -88,7 +87,7 @@
                         android:focusable="true"/>
                 </LinearLayout>
 
-                <!-- EDITORIAL INTRODUCTION -->
+                <!-- INTRODUCTION -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -111,7 +110,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="12dp"
-                        android:text="Food worth\ncoming back for."
+                        android:text="Food worth&#10;coming back for."
                         android:textColor="#FFFFFF"
                         android:textSize="39sp"
                         android:textStyle="bold"
@@ -138,13 +137,11 @@
                         android:backgroundTint="#D92727"/>
                 </LinearLayout>
 
-                <!-- FOOD FEATURE: NO IMAGE FRAME -->
+                <!-- FEATURE IMAGE -->
                 <ImageView
                     android:id="@+id/home_feature_image"
                     android:layout_width="match_parent"
                     android:layout_height="265dp"
-                    android:layout_marginStart="0dp"
-                    android:layout_marginEnd="0dp"
                     android:src="@drawable/images8"
                     android:scaleType="centerCrop"
                     android:contentDescription="Featured meal"/>
@@ -319,11 +316,17 @@
                 android:layout_weight="1"
                 android:gravity="center"
                 android:orientation="vertical">
+
                 <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
                     android:text="⌂"
                     android:textColor="#FF655B"
                     android:textSize="23sp"/>
+
                 <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
                     android:text="Home"
                     android:textColor="#FFFFFF"
                     android:textSize="10sp"/>
@@ -336,10 +339,16 @@
                 android:layout_weight="1"
                 android:gravity="center"
                 android:orientation="vertical">
+
                 <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
                     android:text="🍽"
                     android:textSize="21sp"/>
+
                 <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
                     android:text="Menu"
                     android:textColor="#FFFFFF"
                     android:textSize="10sp"/>
@@ -352,10 +361,16 @@
                 android:layout_weight="1"
                 android:gravity="center"
                 android:orientation="vertical">
+
                 <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
                     android:text="🛒"
                     android:textSize="21sp"/>
+
                 <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
                     android:text="Basket"
                     android:textColor="#FFFFFF"
                     android:textSize="10sp"/>
@@ -368,11 +383,17 @@
                 android:layout_weight="1"
                 android:gravity="center"
                 android:orientation="vertical">
+
                 <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
                     android:text="♫"
                     android:textColor="#FFFFFF"
                     android:textSize="22sp"/>
+
                 <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
                     android:text="Music"
                     android:textColor="#FFFFFF"
                     android:textSize="10sp"/>
@@ -385,15 +406,22 @@
                 android:layout_weight="1"
                 android:gravity="center"
                 android:orientation="vertical">
+
                 <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
                     android:text="♙"
                     android:textColor="#FFFFFF"
                     android:textSize="22sp"/>
+
                 <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
                     android:text="Profile"
                     android:textColor="#FFFFFF"
                     android:textSize="10sp"/>
             </LinearLayout>
+
         </LinearLayout>
 
     </LinearLayout>
