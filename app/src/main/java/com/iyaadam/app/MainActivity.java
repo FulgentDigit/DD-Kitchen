@@ -2,6 +2,7 @@ package com.ddkitchen.app;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.View;
 import android.widget.Toast;
 
@@ -28,6 +29,8 @@ public class MainActivity extends AppCompatActivity
     private static final String MENU_API =
             "https://iyaadam.uhd.com.ng/api/menu.php";
 
+    private static final int FEATURED_LIMIT = 6;
+
     private RecyclerView dishesRecycler;
     private DishAdapter adapter;
 
@@ -52,15 +55,10 @@ public class MainActivity extends AppCompatActivity
         dishesRecycler = findViewById(R.id.dishes_recycler);
 
         if (dishesRecycler == null) {
-            Toast.makeText(
-                    this,
-                    "Featured dishes section is unavailable.",
-                    Toast.LENGTH_LONG
-            ).show();
+            showMessage("Featured dishes section is unavailable.");
             return;
         }
 
-        // Display two attractive dish cards in every row.
         dishesRecycler.setLayoutManager(
                 new GridLayoutManager(this, 2)
         );
@@ -85,16 +83,18 @@ public class MainActivity extends AppCompatActivity
 
                 connection = (HttpURLConnection) url.openConnection();
                 connection.setRequestMethod("GET");
-                connection.setConnectTimeout(15000);
-                connection.setReadTimeout(15000);
+                connection.setConnectTimeout(20000);
+                connection.setReadTimeout(20000);
                 connection.setRequestProperty(
-                        "Accept",
-                        "application/json"
+                        "Accept", "application/json"
                 );
 
-                if (connection.getResponseCode()
-                        != HttpURLConnection.HTTP_OK) {
-                    return;
+                int responseCode = connection.getResponseCode();
+
+                if (responseCode != HttpURLConnection.HTTP_OK) {
+                    throw new Exception(
+                            "Menu server returned HTTP " + responseCode
+                    );
                 }
 
                 StringBuilder response = new StringBuilder();
@@ -116,19 +116,34 @@ public class MainActivity extends AppCompatActivity
                         new JSONObject(response.toString());
 
                 if (!root.optBoolean("success", false)) {
-                    return;
+                    throw new Exception(
+                            root.optString(
+                                    "message",
+                                    "The menu server did not return success."
+                            )
+                    );
                 }
 
                 JSONArray items = root.optJSONArray("items");
 
-                if (items == null || items.length() == 0) {
-                    return;
+                if (items == null) {
+                    throw new Exception(
+                            "The menu response has no items array."
+                    );
+                }
+
+                if (items.length() == 0) {
+                    throw new Exception(
+                            "There are currently no dishes on the menu."
+                    );
                 }
 
                 List<Dish> featured = new ArrayList<>();
 
-                // Load every dish returned by the restaurant menu API.
-                for (int i = 0; i < items.length(); i++) {
+                // Homepage displays only the first six server dishes.
+                int limit = Math.min(items.length(), FEATURED_LIMIT);
+
+                for (int i = 0; i < limit; i++) {
 
                     JSONObject item = items.optJSONObject(i);
 
@@ -139,14 +154,12 @@ public class MainActivity extends AppCompatActivity
                             item.optString("id", String.valueOf(i))
                     );
 
-                    String name =
-                            item.optString("name", "Dish");
+                    String name = item.optString("name", "Dish");
 
                     String description =
                             item.optString("description", "");
 
-                    int price =
-                            (int) item.optDouble("price", 0);
+                    int price = (int) item.optDouble("price", 0);
 
                     String imageUrl =
                             item.optString("image_url", "");
@@ -160,8 +173,7 @@ public class MainActivity extends AppCompatActivity
                     int prepTime =
                             item.optInt("prep_time", 30);
 
-                    boolean available =
-                            getAvailability(item);
+                    boolean available = getAvailability(item);
 
                     featured.add(new Dish(
                             id,
@@ -174,6 +186,12 @@ public class MainActivity extends AppCompatActivity
                             prepTime,
                             available
                     ));
+                }
+
+                if (featured.isEmpty()) {
+                    throw new Exception(
+                            "No valid featured dishes were received."
+                    );
                 }
 
                 runOnUiThread(() -> {
@@ -190,13 +208,15 @@ public class MainActivity extends AppCompatActivity
 
             } catch (Exception e) {
 
+                Log.e("IfeoluwaMenu",
+                        "Featured menu loading failed", e);
+
                 runOnUiThread(() -> {
                     if (!isFinishing() && !isDestroyed()) {
-                        Toast.makeText(
-                                MainActivity.this,
-                                "Featured dishes could not be loaded. Please check your connection.",
-                                Toast.LENGTH_SHORT
-                        ).show();
+                        showMessage(
+                                "Unable to load featured dishes: "
+                                        + e.getMessage()
+                        );
                     }
                 });
 
@@ -268,8 +288,11 @@ public class MainActivity extends AppCompatActivity
     private void setupActionButtons() {
 
         setClickListener(R.id.btn_order_now, v -> openMenu());
+
         setClickListener(R.id.btn_view_all, v -> openMenu());
+
         setClickListener(R.id.menu_callout, v -> openMenu());
+
         setClickListener(R.id.ic_cart_header, v -> openCart());
     }
 
@@ -310,7 +333,7 @@ public class MainActivity extends AppCompatActivity
         Toast.makeText(
                 this,
                 message,
-                Toast.LENGTH_SHORT
+                Toast.LENGTH_LONG
         ).show();
     }
 
@@ -332,11 +355,7 @@ public class MainActivity extends AppCompatActivity
 
         CartManager.getInstance().addToCart(dish);
 
-        Toast.makeText(
-                this,
-                dish.name + " added to basket",
-                Toast.LENGTH_SHORT
-        ).show();
+        showMessage(dish.name + " added to basket");
     }
 
     @Override
