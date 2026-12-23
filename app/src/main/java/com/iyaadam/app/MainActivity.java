@@ -241,7 +241,6 @@ public class MainActivity extends AppCompatActivity
         setClickListener(R.id.btn_view_all, v -> openMenu());
         setClickListener(R.id.menu_callout, v -> openMenu());
         setClickListener(R.id.ic_cart_header, v -> openCart());
-        setClickListener(R.id.btn_order_bottom, v -> openMenu());
     }
 
     private void setClickListener(
