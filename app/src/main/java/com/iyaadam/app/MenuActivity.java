@@ -20,8 +20,10 @@ import java.net.HttpURLConnection;
 import java.net.URL;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
@@ -48,6 +50,9 @@ public class MenuActivity extends AppCompatActivity {
     private final List<Dish> allDishes = new ArrayList<>();
     private final List<Dish> displayedDishes = new ArrayList<>();
 
+    // Keeps the real database category for each dish.
+    private final Map<String, String> dishCategories = new HashMap<>();
+
     private DishAdapter adapter;
 
     private final ExecutorService executor =
@@ -63,7 +68,8 @@ public class MenuActivity extends AppCompatActivity {
         setupButtons();
         updateBranding();
 
-        loadLocalMenu();
+        // No hardcoded/local dishes.
+        // Always load the restaurant's live database menu.
         loadMenuFromServer();
     }
 
@@ -85,7 +91,7 @@ public class MenuActivity extends AppCompatActivity {
         }
 
         if (menuStatus != null) {
-            menuStatus.setText("MENU");
+            menuStatus.setText("LOADING MENU...");
         }
     }
 
@@ -113,15 +119,19 @@ public class MenuActivity extends AppCompatActivity {
 
                     @Override
                     public void onDishClick(Dish dish) {
-                        Toast.makeText(
-                                MenuActivity.this,
-                                dish.name,
-                                Toast.LENGTH_SHORT
-                        ).show();
+                        if (dish != null) {
+                            Toast.makeText(
+                                    MenuActivity.this,
+                                    dish.name,
+                                    Toast.LENGTH_SHORT
+                            ).show();
+                        }
                     }
 
                     @Override
                     public void onAddToCart(Dish dish) {
+                        if (dish == null) return;
+
                         CartManager.getInstance().addToCart(dish);
 
                         Toast.makeText(
@@ -155,11 +165,10 @@ public class MenuActivity extends AppCompatActivity {
 
         if (customOrder != null) {
             customOrder.setOnClickListener(v -> {
-                Intent intent = new Intent(
+                startActivity(new Intent(
                         MenuActivity.this,
                         CustomOrderActivity.class
-                );
-                startActivity(intent);
+                ));
             });
         }
 
@@ -174,14 +183,10 @@ public class MenuActivity extends AppCompatActivity {
         View basketButton = findViewById(R.id.menu_basket_btn);
 
         if (basketButton != null) {
-            basketButton.setOnClickListener(v ->
-                    openCart()
-            );
+            basketButton.setOnClickListener(v -> openCart());
         }
     }
 
-    // IMPORTANT: Category views in activity_menu.xml are TextViews,
-    // not Buttons. This fixes the ClassCastException.
     private void setCategoryClick(int viewId, String category) {
         TextView categoryView = findViewById(viewId);
 
@@ -192,97 +197,10 @@ public class MenuActivity extends AppCompatActivity {
         }
     }
 
-    private void openCart() {
-        try {
-            startActivity(new Intent(
-                    MenuActivity.this,
-                    CartActivity.class
-            ));
-        } catch (Exception e) {
-            Toast.makeText(
-                    this,
-                    "Unable to open basket.",
-                    Toast.LENGTH_SHORT
-            ).show();
-        }
-    }
-
-    private void loadLocalMenu() {
-        allDishes.clear();
-
-        allDishes.add(new Dish(
-                "fufu_ewedu",
-                "Fufu & Ewedu",
-                2500,
-                "Traditional fufu served with delicious ewedu soup.",
-                "images", 4.8, 125, 25, true
-        ));
-
-        allDishes.add(new Dish(
-                "pounded_yam",
-                "Pounded Yam",
-                2500,
-                "Smooth, freshly prepared pounded yam with Nigerian soup.",
-                "images2", 4.7, 98, 25, true
-        ));
-
-        allDishes.add(new Dish(
-                "jollof_chicken",
-                "Jollof Rice & Chicken",
-                3000,
-                "Flavourful Nigerian jollof rice served with chicken.",
-                "images3", 4.9, 210, 30, true
-        ));
-
-        allDishes.add(new Dish(
-                "fried_rice",
-                "Fried Rice & Chicken",
-                3000,
-                "Special fried rice paired with tasty chicken.",
-                "images4", 4.7, 145, 30, true
-        ));
-
-        allDishes.add(new Dish(
-                "white_rice",
-                "White Rice & Stew",
-                2500,
-                "Steamed white rice served with rich Nigerian stew.",
-                "images5", 4.6, 87, 25, true
-        ));
-
-        allDishes.add(new Dish(
-                "pepper_soup",
-                "Pepper Soup",
-                2500,
-                "A warming bowl of spicy Nigerian pepper soup.",
-                "images6", 4.8, 76, 20, true
-        ));
-
-        allDishes.add(new Dish(
-                "grilled_chicken",
-                "Grilled Chicken",
-                3500,
-                "Well-seasoned chicken, grilled to delicious perfection.",
-                "images7", 4.9, 112, 35, true
-        ));
-
-        allDishes.add(new Dish(
-                "beef_suya",
-                "Beef Suya",
-                2500,
-                "Spicy Nigerian-style grilled beef suya.",
-                "images8", 4.8, 134, 20, true
-        ));
-
-        displayedDishes.clear();
-        displayedDishes.addAll(allDishes);
-
-        if (adapter != null) {
-            adapter.notifyDataSetChanged();
-        }
-    }
-
     private void loadMenuFromServer() {
+
+        if (adapter == null) return;
+
         executor.execute(() -> {
 
             HttpURLConnection connection = null;
@@ -291,10 +209,9 @@ public class MenuActivity extends AppCompatActivity {
                 URL url = new URL(MENU_API);
 
                 connection = (HttpURLConnection) url.openConnection();
-
                 connection.setRequestMethod("GET");
-                connection.setConnectTimeout(15000);
-                connection.setReadTimeout(15000);
+                connection.setConnectTimeout(20000);
+                connection.setReadTimeout(20000);
                 connection.setRequestProperty(
                         "Accept",
                         "application/json"
@@ -303,6 +220,9 @@ public class MenuActivity extends AppCompatActivity {
                 int responseCode = connection.getResponseCode();
 
                 if (responseCode != HttpURLConnection.HTTP_OK) {
+                    showLoadError(
+                            "Menu server returned error " + responseCode
+                    );
                     return;
                 }
 
@@ -325,24 +245,25 @@ public class MenuActivity extends AppCompatActivity {
                         new JSONObject(response.toString());
 
                 if (!root.optBoolean("success", false)) {
+                    showLoadError("Unable to retrieve the restaurant menu.");
                     return;
                 }
 
                 JSONArray items = root.optJSONArray("items");
 
-                if (items == null || items.length() == 0) {
+                if (items == null) {
+                    showLoadError("The menu response contains no items.");
                     return;
                 }
 
                 List<Dish> serverDishes = new ArrayList<>();
+                Map<String, String> categories = new HashMap<>();
 
                 for (int i = 0; i < items.length(); i++) {
 
                     JSONObject item = items.optJSONObject(i);
 
-                    if (item == null) {
-                        continue;
-                    }
+                    if (item == null) continue;
 
                     String dishId = item.optString(
                             "dish_id",
@@ -350,7 +271,6 @@ public class MenuActivity extends AppCompatActivity {
                     );
 
                     String name = item.optString("name", "Dish");
-
                     String description =
                             item.optString("description", "");
 
@@ -368,14 +288,14 @@ public class MenuActivity extends AppCompatActivity {
                     int prepTime =
                             item.optInt("prep_time", 30);
 
-                    boolean available =
-                            item.optInt("available", 1) == 1;
+                    boolean available = isAvailable(item);
 
-                    if (!available || price <= 0) {
-                        continue;
-                    }
+                    if (!available) continue;
 
-                    serverDishes.add(new Dish(
+                    String category =
+                            item.optString("category", "").trim();
+
+                    Dish dish = new Dish(
                             dishId,
                             name,
                             price,
@@ -384,31 +304,47 @@ public class MenuActivity extends AppCompatActivity {
                             rating,
                             reviewCount,
                             prepTime,
-                            true
-                    ));
+                            available
+                    );
+
+                    serverDishes.add(dish);
+                    categories.put(dishId, category);
                 }
 
                 if (serverDishes.isEmpty()) {
+                    showLoadError("There are currently no available dishes.");
                     return;
                 }
 
                 runOnUiThread(() -> {
 
-                    if (isFinishing() || isDestroyed() || adapter == null) {
+                    if (isFinishing() || isDestroyed()
+                            || adapter == null) {
                         return;
                     }
 
                     allDishes.clear();
                     allDishes.addAll(serverDishes);
 
+                    dishCategories.clear();
+                    dishCategories.putAll(categories);
+
                     displayedDishes.clear();
                     displayedDishes.addAll(serverDishes);
 
                     adapter.notifyDataSetChanged();
+
+                    if (menuStatus != null) {
+                        menuStatus.setText(
+                                "MENU • " + serverDishes.size() + " DISHES"
+                        );
+                    }
                 });
 
-            } catch (Exception ignored) {
-                // Keep the local fallback menu if the server is unavailable.
+            } catch (Exception e) {
+                showLoadError(
+                        "Unable to load menu. Please check your internet connection."
+                );
             } finally {
                 if (connection != null) {
                     connection.disconnect();
@@ -417,11 +353,58 @@ public class MenuActivity extends AppCompatActivity {
         });
     }
 
+    private boolean isAvailable(JSONObject item) {
+
+        Object value = item.opt("available");
+
+        if (value instanceof Boolean) {
+            return (Boolean) value;
+        }
+
+        if (value instanceof Number) {
+            return ((Number) value).intValue() == 1;
+        }
+
+        if (value instanceof String) {
+            String text = ((String) value).trim();
+
+            return text.equals("1")
+                    || text.equalsIgnoreCase("true")
+                    || text.equalsIgnoreCase("yes");
+        }
+
+        return true;
+    }
+
+    private void showLoadError(String message) {
+
+        runOnUiThread(() -> {
+
+            if (isFinishing() || isDestroyed()) return;
+
+            allDishes.clear();
+            displayedDishes.clear();
+            dishCategories.clear();
+
+            if (adapter != null) {
+                adapter.notifyDataSetChanged();
+            }
+
+            if (menuStatus != null) {
+                menuStatus.setText("MENU UNAVAILABLE");
+            }
+
+            Toast.makeText(
+                    MenuActivity.this,
+                    message,
+                    Toast.LENGTH_LONG
+            ).show();
+        });
+    }
+
     private void showCategory(String category) {
 
-        if (adapter == null) {
-            return;
-        }
+        if (adapter == null) return;
 
         displayedDishes.clear();
 
@@ -433,7 +416,15 @@ public class MenuActivity extends AppCompatActivity {
         } else {
 
             for (Dish dish : allDishes) {
-                if (matchesCategory(dish, category)) {
+
+                String actualCategory =
+                        dishCategories.get(dish.id);
+
+                if (matchesCategory(
+                        dish,
+                        actualCategory,
+                        category
+                )) {
                     displayedDishes.add(dish);
                 }
             }
@@ -450,37 +441,52 @@ public class MenuActivity extends AppCompatActivity {
         }
     }
 
-    private boolean matchesCategory(Dish dish, String category) {
+    private boolean matchesCategory(
+            Dish dish,
+            String actualCategory,
+            String selectedCategory
+    ) {
+
+        String category = actualCategory == null
+                ? ""
+                : actualCategory.toLowerCase(Locale.ROOT).trim();
+
+        String selected =
+                selectedCategory.toLowerCase(Locale.ROOT).trim();
 
         String name = dish.name == null
                 ? ""
                 : dish.name.toLowerCase(Locale.ROOT);
 
-        String search = category.toLowerCase(Locale.ROOT);
+        if (category.equals(selected)) return true;
 
-        switch (search) {
+        switch (selected) {
 
             case "african":
-                return name.contains("fufu")
-                        || name.contains("ewedu")
-                        || name.contains("pounded")
-                        || name.contains("jollof")
-                        || name.contains("suya")
-                        || name.contains("pepper soup")
+                return category.contains("african")
+                        || category.contains("local")
+                        || category.contains("swallow")
+                        || category.contains("nigerian")
                         || name.contains("amala")
+                        || name.contains("ewedu")
+                        || name.contains("fufu")
                         || name.contains("eba")
-                        || name.contains("ofada")
-                        || name.contains("swallow");
+                        || name.contains("pounded yam")
+                        || name.contains("suya");
 
             case "rice":
-                return name.contains("rice");
+                return category.contains("rice")
+                        || name.contains("rice");
 
             case "soups":
-                return name.contains("soup")
+                return category.contains("soup")
+                        || name.contains("soup")
                         || name.contains("ewedu");
 
             case "grills":
-                return name.contains("grill")
+                return category.contains("grill")
+                        || category.contains("protein")
+                        || name.contains("grill")
                         || name.contains("suya")
                         || name.contains("roast")
                         || name.contains("barbecue")
@@ -488,19 +494,25 @@ public class MenuActivity extends AppCompatActivity {
                         || name.contains("chicken");
 
             case "continental":
-                return !name.contains("fufu")
-                        && !name.contains("ewedu")
-                        && !name.contains("pounded")
-                        && !name.contains("suya")
-                        && !name.contains("jollof")
-                        && !name.contains("pepper soup")
-                        && !name.contains("amala")
-                        && !name.contains("eba")
-                        && !name.contains("ofada")
-                        && !name.contains("swallow");
+                return category.contains("continental");
 
             default:
-                return true;
+                return false;
+        }
+    }
+
+    private void openCart() {
+        try {
+            startActivity(new Intent(
+                    MenuActivity.this,
+                    CartActivity.class
+            ));
+        } catch (Exception e) {
+            Toast.makeText(
+                    this,
+                    "Unable to open basket.",
+                    Toast.LENGTH_SHORT
+            ).show();
         }
     }
 
@@ -512,13 +524,10 @@ public class MenuActivity extends AppCompatActivity {
                 + Uri.encode(message);
 
         try {
-            Intent intent = new Intent(
+            startActivity(new Intent(
                     Intent.ACTION_VIEW,
                     Uri.parse(url)
-            );
-
-            startActivity(intent);
-
+            ));
         } catch (Exception e) {
             Toast.makeText(
                     this,
