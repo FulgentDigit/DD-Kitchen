@@ -1,5 +1,6 @@
 package com.ddkitchen.app;
 
+import android.content.Context;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.util.LruCache;
@@ -39,6 +40,14 @@ public class MenuDishAdapter extends RecyclerView.Adapter<MenuDishAdapter.DishVi
                     return bitmap.getByteCount();
                 }
             };
+
+    public MenuDishAdapter(
+            Context context,
+            List<Dish> dishes,
+            DishAdapter.OnDishClickListener listener
+    ) {
+        this(dishes, listener);
+    }
 
     public MenuDishAdapter(
             List<Dish> dishes,
