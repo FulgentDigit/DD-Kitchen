@@ -6,7 +6,7 @@ import android.view.View;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import org.json.JSONArray;
@@ -39,7 +39,6 @@ public class MainActivity extends AppCompatActivity
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-
         setContentView(R.layout.activity_main);
 
         initializeDishes();
@@ -61,67 +60,50 @@ public class MainActivity extends AppCompatActivity
             return;
         }
 
+        // Display two attractive dish cards in every row.
         dishesRecycler.setLayoutManager(
-                new LinearLayoutManager(
-                        this,
-                        RecyclerView.HORIZONTAL,
-                        false
-                )
+                new GridLayoutManager(this, 2)
         );
 
         dishesRecycler.setNestedScrollingEnabled(false);
         dishesRecycler.setHasFixedSize(false);
 
-        adapter = new DishAdapter(
-                this,
-                dishes,
-                this
-        );
-
+        adapter = new DishAdapter(this, dishes, this);
         dishesRecycler.setAdapter(adapter);
     }
 
     private void loadFeaturedDishes() {
 
-        if (adapter == null) {
-            return;
-        }
+        if (adapter == null) return;
 
         executor.execute(() -> {
 
             HttpURLConnection connection = null;
 
             try {
-
                 URL url = new URL(MENU_API);
 
-                connection = (HttpURLConnection)
-                        url.openConnection();
-
+                connection = (HttpURLConnection) url.openConnection();
                 connection.setRequestMethod("GET");
                 connection.setConnectTimeout(15000);
                 connection.setReadTimeout(15000);
-
                 connection.setRequestProperty(
                         "Accept",
                         "application/json"
                 );
 
-                int responseCode = connection.getResponseCode();
-
-                if (responseCode != HttpURLConnection.HTTP_OK) {
+                if (connection.getResponseCode()
+                        != HttpURLConnection.HTTP_OK) {
                     return;
                 }
 
                 StringBuilder response = new StringBuilder();
 
-                try (BufferedReader reader =
-                             new BufferedReader(
-                                     new InputStreamReader(
-                                             connection.getInputStream(),
-                                             StandardCharsets.UTF_8
-                                     )
-                             )) {
+                try (BufferedReader reader = new BufferedReader(
+                        new InputStreamReader(
+                                connection.getInputStream(),
+                                StandardCharsets.UTF_8
+                        ))) {
 
                     String line;
 
@@ -145,20 +127,16 @@ public class MainActivity extends AppCompatActivity
 
                 List<Dish> featured = new ArrayList<>();
 
+                // Load every dish returned by the restaurant menu API.
                 for (int i = 0; i < items.length(); i++) {
 
                     JSONObject item = items.optJSONObject(i);
 
-                    if (item == null) {
-                        continue;
-                    }
+                    if (item == null) continue;
 
                     String id = item.optString(
                             "dish_id",
-                            item.optString(
-                                    "id",
-                                    String.valueOf(i)
-                            )
+                            item.optString("id", String.valueOf(i))
                     );
 
                     String name =
@@ -167,7 +145,8 @@ public class MainActivity extends AppCompatActivity
                     String description =
                             item.optString("description", "");
 
-                    int price = (int) item.optDouble("price", 0);
+                    int price =
+                            (int) item.optDouble("price", 0);
 
                     String imageUrl =
                             item.optString("image_url", "");
@@ -182,12 +161,7 @@ public class MainActivity extends AppCompatActivity
                             item.optInt("prep_time", 30);
 
                     boolean available =
-                            item.optInt("available", 1) == 1;
-
-                    if (!available || price <= 0 ||
-                            imageUrl.trim().isEmpty()) {
-                        continue;
-                    }
+                            getAvailability(item);
 
                     featured.add(new Dish(
                             id,
@@ -198,17 +172,8 @@ public class MainActivity extends AppCompatActivity
                             rating,
                             reviews,
                             prepTime,
-                            true
+                            available
                     ));
-
-                    // Keep the homepage section focused.
-                    if (featured.size() >= 10) {
-                        break;
-                    }
-                }
-
-                if (featured.isEmpty()) {
-                    return;
                 }
 
                 runOnUiThread(() -> {
@@ -220,7 +185,6 @@ public class MainActivity extends AppCompatActivity
 
                     dishes.clear();
                     dishes.addAll(featured);
-
                     adapter.notifyDataSetChanged();
                 });
 
@@ -245,19 +209,38 @@ public class MainActivity extends AppCompatActivity
         });
     }
 
+    private boolean getAvailability(JSONObject item) {
+
+        Object value = item.opt("available");
+
+        if (value instanceof Boolean) {
+            return (Boolean) value;
+        }
+
+        if (value instanceof Number) {
+            return ((Number) value).intValue() == 1;
+        }
+
+        if (value instanceof String) {
+            String text = ((String) value).trim();
+
+            return text.equals("1")
+                    || text.equalsIgnoreCase("true")
+                    || text.equalsIgnoreCase("yes");
+        }
+
+        return true;
+    }
+
     private void setupNavigation() {
 
         setClickListener(R.id.ic_home, v -> {
             // Already on homepage.
         });
 
-        setClickListener(R.id.ic_search, v ->
-                openMenu()
-        );
+        setClickListener(R.id.ic_search, v -> openMenu());
 
-        setClickListener(R.id.ic_cart_nav, v ->
-                openCart()
-        );
+        setClickListener(R.id.ic_cart_nav, v -> openCart());
 
         setClickListener(R.id.ic_orders, v -> {
             try {
@@ -284,28 +267,16 @@ public class MainActivity extends AppCompatActivity
 
     private void setupActionButtons() {
 
-        setClickListener(R.id.btn_order_now, v ->
-                openMenu()
-        );
-
-        setClickListener(R.id.btn_view_all, v ->
-                openMenu()
-        );
-
-        setClickListener(R.id.menu_callout, v ->
-                openMenu()
-        );
-
-        setClickListener(R.id.ic_cart_header, v ->
-                openCart()
-        );
+        setClickListener(R.id.btn_order_now, v -> openMenu());
+        setClickListener(R.id.btn_view_all, v -> openMenu());
+        setClickListener(R.id.menu_callout, v -> openMenu());
+        setClickListener(R.id.ic_cart_header, v -> openCart());
     }
 
     private void setClickListener(
             int viewId,
             View.OnClickListener listener
     ) {
-
         View view = findViewById(viewId);
 
         if (view != null) {
@@ -314,7 +285,6 @@ public class MainActivity extends AppCompatActivity
     }
 
     private void openMenu() {
-
         try {
             startActivity(new Intent(
                     MainActivity.this,
@@ -326,7 +296,6 @@ public class MainActivity extends AppCompatActivity
     }
 
     private void openCart() {
-
         try {
             startActivity(new Intent(
                     MainActivity.this,
@@ -359,9 +328,7 @@ public class MainActivity extends AppCompatActivity
     @Override
     public void onAddToCart(Dish dish) {
 
-        if (dish == null) {
-            return;
-        }
+        if (dish == null) return;
 
         CartManager.getInstance().addToCart(dish);
 
