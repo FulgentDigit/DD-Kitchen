@@ -18,7 +18,7 @@
             android:gravity="center_vertical"
             android:paddingStart="16dp"
             android:paddingEnd="16dp"
-            android:background="#06452F">
+            android:background="#39241B">
 
             <ImageButton
                 android:id="@+id/back_btn"
@@ -55,7 +55,7 @@
             android:padding="22dp"
             android:orientation="vertical"
             android:gravity="center"
-            android:background="#06452F"
+            android:background="#39241B"
             android:elevation="4dp">
 
             <ImageView
@@ -100,7 +100,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="PERSONAL INFORMATION"
-                android:textColor="#06452F"
+                android:textColor="#39241B"
                 android:textSize="17sp"
                 android:textStyle="bold"/>
 
@@ -117,7 +117,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="20dp"
                 android:text="FULL NAME"
-                android:textColor="#06452F"
+                android:textColor="#39241B"
                 android:textStyle="bold"
                 android:textSize="12sp"/>
 
@@ -138,7 +138,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
                 android:text="PHONE NUMBER"
-                android:textColor="#06452F"
+                android:textColor="#39241B"
                 android:textStyle="bold"
                 android:textSize="12sp"/>
 
@@ -159,7 +159,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
                 android:text="DELIVERY ADDRESS"
-                android:textColor="#06452F"
+                android:textColor="#39241B"
                 android:textStyle="bold"
                 android:textSize="12sp"/>
 
@@ -184,7 +184,7 @@
                 android:textColor="#FFFFFF"
                 android:textStyle="bold"
                 android:textSize="15sp"
-                android:backgroundTint="#06452F"/>
+                android:backgroundTint="#39241B"/>
 
         </LinearLayout>
 
@@ -203,7 +203,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="YOUR ORDERS"
-                android:textColor="#06452F"
+                android:textColor="#39241B"
                 android:textSize="17sp"
                 android:textStyle="bold"/>
 
@@ -221,7 +221,7 @@
                 android:layout_height="55dp"
                 android:layout_marginTop="16dp"
                 android:text="VIEW MY TRANSACTIONS"
-                android:textColor="#06452F"
+                android:textColor="#39241B"
                 android:textStyle="bold"
                 android:backgroundTint="#F3D982"/>
 
