@@ -8,7 +8,7 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.recyclerview.widget.GridLayoutManager;
+import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import org.json.JSONArray;
@@ -50,10 +50,9 @@ public class MenuActivity extends AppCompatActivity {
     private final List<Dish> allDishes = new ArrayList<>();
     private final List<Dish> displayedDishes = new ArrayList<>();
 
-    // Keeps the real database category for each dish.
     private final Map<String, String> dishCategories = new HashMap<>();
 
-    private DishAdapter adapter;
+    private MenuDishAdapter adapter;
 
     private final ExecutorService executor =
             Executors.newSingleThreadExecutor();
@@ -68,8 +67,6 @@ public class MenuActivity extends AppCompatActivity {
         setupButtons();
         updateBranding();
 
-        // No hardcoded/local dishes.
-        // Always load the restaurant's live database menu.
         loadMenuFromServer();
     }
 
@@ -82,6 +79,7 @@ public class MenuActivity extends AppCompatActivity {
     }
 
     private void updateBranding() {
+
         if (restaurantName != null) {
             restaurantName.setText(RESTAURANT_NAME);
         }
@@ -96,6 +94,7 @@ public class MenuActivity extends AppCompatActivity {
     }
 
     private void setupRecyclerView() {
+
         if (menuRecycler == null) {
             Toast.makeText(
                     this,
@@ -105,31 +104,34 @@ public class MenuActivity extends AppCompatActivity {
             return;
         }
 
+        // New single-column editorial menu layout.
         menuRecycler.setLayoutManager(
-                new GridLayoutManager(this, 2)
+                new LinearLayoutManager(this)
         );
 
         menuRecycler.setNestedScrollingEnabled(false);
         menuRecycler.setHasFixedSize(false);
 
-        adapter = new DishAdapter(
+        adapter = new MenuDishAdapter(
                 this,
                 displayedDishes,
                 new DishAdapter.OnDishClickListener() {
 
                     @Override
                     public void onDishClick(Dish dish) {
-                        if (dish != null) {
-                            Toast.makeText(
-                                    MenuActivity.this,
-                                    dish.name,
-                                    Toast.LENGTH_SHORT
-                            ).show();
-                        }
+
+                        if (dish == null) return;
+
+                        Toast.makeText(
+                                MenuActivity.this,
+                                dish.name,
+                                Toast.LENGTH_SHORT
+                        ).show();
                     }
 
                     @Override
                     public void onAddToCart(Dish dish) {
+
                         if (dish == null) return;
 
                         CartManager.getInstance().addToCart(dish);
@@ -188,6 +190,7 @@ public class MenuActivity extends AppCompatActivity {
     }
 
     private void setCategoryClick(int viewId, String category) {
+
         TextView categoryView = findViewById(viewId);
 
         if (categoryView != null) {
@@ -206,6 +209,7 @@ public class MenuActivity extends AppCompatActivity {
             HttpURLConnection connection = null;
 
             try {
+
                 URL url = new URL(MENU_API);
 
                 connection = (HttpURLConnection) url.openConnection();
@@ -245,14 +249,18 @@ public class MenuActivity extends AppCompatActivity {
                         new JSONObject(response.toString());
 
                 if (!root.optBoolean("success", false)) {
-                    showLoadError("Unable to retrieve the restaurant menu.");
+                    showLoadError(
+                            "Unable to retrieve the restaurant menu."
+                    );
                     return;
                 }
 
                 JSONArray items = root.optJSONArray("items");
 
                 if (items == null) {
-                    showLoadError("The menu response contains no items.");
+                    showLoadError(
+                            "The menu response contains no items."
+                    );
                     return;
                 }
 
@@ -271,6 +279,7 @@ public class MenuActivity extends AppCompatActivity {
                     );
 
                     String name = item.optString("name", "Dish");
+
                     String description =
                             item.optString("description", "");
 
@@ -312,7 +321,9 @@ public class MenuActivity extends AppCompatActivity {
                 }
 
                 if (serverDishes.isEmpty()) {
-                    showLoadError("There are currently no available dishes.");
+                    showLoadError(
+                            "There are currently no available dishes."
+                    );
                     return;
                 }
 
@@ -342,10 +353,13 @@ public class MenuActivity extends AppCompatActivity {
                 });
 
             } catch (Exception e) {
+
                 showLoadError(
                         "Unable to load menu. Please check your internet connection."
                 );
+
             } finally {
+
                 if (connection != null) {
                     connection.disconnect();
                 }
@@ -366,6 +380,7 @@ public class MenuActivity extends AppCompatActivity {
         }
 
         if (value instanceof String) {
+
             String text = ((String) value).trim();
 
             return text.equals("1")
@@ -502,12 +517,16 @@ public class MenuActivity extends AppCompatActivity {
     }
 
     private void openCart() {
+
         try {
+
             startActivity(new Intent(
                     MenuActivity.this,
                     CartActivity.class
             ));
+
         } catch (Exception e) {
+
             Toast.makeText(
                     this,
                     "Unable to open basket.",
@@ -524,11 +543,14 @@ public class MenuActivity extends AppCompatActivity {
                 + Uri.encode(message);
 
         try {
+
             startActivity(new Intent(
                     Intent.ACTION_VIEW,
                     Uri.parse(url)
             ));
+
         } catch (Exception e) {
+
             Toast.makeText(
                     this,
                     "Unable to open WhatsApp. Please try again.",
