@@ -14,7 +14,7 @@
         android:scaleType="centerCrop"
         android:adjustViewBounds="false"
         android:contentDescription="Food photograph"
-        android:background="#EFEAE6"/>
+        android:background="#EFEAE6" />
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -31,7 +31,7 @@
             android:textColor="#261711"
             android:textSize="14sp"
             android:textStyle="bold"
-            android:maxLines="2"/>
+            android:maxLines="2" />
 
         <TextView
             android:id="@+id/dish_description"
@@ -42,7 +42,7 @@
             android:text="Freshly prepared"
             android:textColor="#75645C"
             android:textSize="10sp"
-            android:maxLines="2"/>
+            android:maxLines="2" />
 
         <TextView
             android:id="@+id/dish_price"
@@ -52,25 +52,25 @@
             android:text="₦3,000"
             android:textColor="#D92727"
             android:textSize="17sp"
-            android:textStyle="bold"/>
+            android:textStyle="bold" />
 
         <TextView
-            android:id="@+id/prep_time"
+            android:id="@+id/dish_prep_time"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
             android:text="25 mins"
             android:textColor="#75645C"
-            android:textSize="10sp"/>
+            android:textSize="10sp" />
 
         <TextView
-            android:id="@+id/rating"
+            android:id="@+id/dish_rating"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
             android:text="4.8 ⭐"
             android:textColor="#75645C"
-            android:textSize="10sp"/>
+            android:textSize="10sp" />
 
         <Button
             android:id="@+id/btn_add_to_cart"
@@ -81,6 +81,7 @@
             android:textColor="#FFFFFF"
             android:textSize="10sp"
             android:textStyle="bold"
-            android:backgroundTint="#D92727"/>
+            android:backgroundTint="#D92727" />
+
     </LinearLayout>
 </LinearLayout>
