@@ -1,6 +1,6 @@
 workflows:
   android-workflow:
-    name: DD-Kitchen Android Debug
+    name: Ifeoluwa's Place Android Debug
     max_build_duration: 120
     instance_type: mac_mini_m2
 
@@ -26,13 +26,13 @@ workflows:
       - app/build/outputs/apk/debug/app-debug.apk
 
   ifeoluwas-place-release:
-    name: DD-Kitchen Signed Release
+    name: Ifeoluwa's Place Signed Release
     max_build_duration: 120
     instance_type: mac_mini_m2
 
     environment:
       android_signing:
-        - ifeoluwas-place-upload
+        - dd-kitchen-upload
       vars:
         PACKAGE_NAME: "com.ddkitchen.app"
 
@@ -53,23 +53,22 @@ workflows:
 
           if [ -z "${CM_KEYSTORE_PATH:-}" ]; then
             echo "ERROR: CM_KEYSTORE_PATH is not set."
-            echo "Check the Android signing configuration in Codemagic."
             exit 1
           fi
 
           if [ -z "${CM_KEYSTORE_PASSWORD:-}" ] ||
              [ -z "${CM_KEY_ALIAS:-}" ] ||
              [ -z "${CM_KEY_PASSWORD:-}" ]; then
-            echo "ERROR: One or more signing credentials are missing."
+            echo "ERROR: Signing credentials are missing."
             exit 1
           fi
 
           if [ ! -f "$CM_KEYSTORE_PATH" ]; then
-            echo "ERROR: The configured keystore file was not found."
+            echo "ERROR: Keystore file was not found."
             exit 1
           fi
 
-          echo "Keystore file and signing variables are available."
+          echo "Signing configuration verified."
 
       - name: Build signed Ifeoluwa's Place AAB
         script: |
