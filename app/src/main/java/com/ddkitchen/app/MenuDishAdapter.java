@@ -123,10 +123,8 @@ public class MenuDishAdapter extends RecyclerView.Adapter<MenuDishAdapter.DishVi
 
         if (!dish.available) {
             holder.addButton.setText("UNAVAILABLE");
-        } else if (dish.price > 0) {
-            holder.addButton.setText("ADD TO BASKET");
         } else {
-            holder.addButton.setText("ORDER ON WHATSAPP");
+            holder.addButton.setText("ADD TO BASKET");
         }
 
         holder.itemView.setOnClickListener(v -> {
