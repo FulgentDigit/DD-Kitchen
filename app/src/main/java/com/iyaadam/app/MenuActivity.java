@@ -115,15 +115,6 @@ public class MenuActivity extends AppCompatActivity {
 
                         if (dish == null) return;
 
-                        if (dish.price <= 0) {
-                            openWhatsApp(
-                                    "Hello Ifeoluwa's Place! I would like to order "
-                                            + dish.name
-                                            + ". Please confirm the current price."
-                            );
-                            return;
-                        }
-
                         CartManager.getInstance().addToCart(dish);
 
                         Toast.makeText(
