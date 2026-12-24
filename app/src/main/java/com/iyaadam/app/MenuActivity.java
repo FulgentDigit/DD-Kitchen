@@ -11,29 +11,15 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
-import org.json.JSONArray;
-import org.json.JSONObject;
-
-import java.io.BufferedReader;
-import java.io.InputStreamReader;
-import java.net.HttpURLConnection;
-import java.net.URL;
-import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
 
 public class MenuActivity extends AppCompatActivity {
 
-    private static final String MENU_API =
-            "https://iyaadam.uhd.com.ng/api/menu.php";
-
-    private static final String WHATSAPP_NUMBER =
-            "2347061889237";
+    private static final String WHATSAPP_NUMBER = "2347061889237";
 
     private static final String RESTAURANT_NAME =
             "Ifeoluwa's Place";
@@ -54,9 +40,6 @@ public class MenuActivity extends AppCompatActivity {
 
     private MenuDishAdapter adapter;
 
-    private final ExecutorService executor =
-            Executors.newSingleThreadExecutor();
-
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -67,7 +50,7 @@ public class MenuActivity extends AppCompatActivity {
         setupButtons();
         updateBranding();
 
-        loadMenuFromServer();
+        loadLocalMenu();
     }
 
     private void initializeViews() {
@@ -89,7 +72,7 @@ public class MenuActivity extends AppCompatActivity {
         }
 
         if (menuStatus != null) {
-            menuStatus.setText("LOADING MENU...");
+            menuStatus.setText("OUR MENU");
         }
     }
 
@@ -104,7 +87,6 @@ public class MenuActivity extends AppCompatActivity {
             return;
         }
 
-        // New single-column editorial menu layout.
         menuRecycler.setLayoutManager(
                 new LinearLayoutManager(this)
         );
@@ -119,7 +101,6 @@ public class MenuActivity extends AppCompatActivity {
 
                     @Override
                     public void onDishClick(Dish dish) {
-
                         if (dish == null) return;
 
                         Toast.makeText(
@@ -133,6 +114,15 @@ public class MenuActivity extends AppCompatActivity {
                     public void onAddToCart(Dish dish) {
 
                         if (dish == null) return;
+
+                        if (dish.price <= 0) {
+                            openWhatsApp(
+                                    "Hello Ifeoluwa's Place! I would like to order "
+                                            + dish.name
+                                            + ". Please confirm the current price."
+                            );
+                            return;
+                        }
 
                         CartManager.getInstance().addToCart(dish);
 
@@ -166,12 +156,12 @@ public class MenuActivity extends AppCompatActivity {
         View customOrder = findViewById(R.id.custom_order_btn);
 
         if (customOrder != null) {
-            customOrder.setOnClickListener(v -> {
-                startActivity(new Intent(
-                        MenuActivity.this,
-                        CustomOrderActivity.class
-                ));
-            });
+            customOrder.setOnClickListener(v ->
+                    startActivity(new Intent(
+                            MenuActivity.this,
+                            CustomOrderActivity.class
+                    ))
+            );
         }
 
         if (whatsappButton != null) {
@@ -200,221 +190,401 @@ public class MenuActivity extends AppCompatActivity {
         }
     }
 
-    private void loadMenuFromServer() {
+    /*
+     * LOCAL MENU
+     * Images are loaded directly from app/src/main/res/drawable.
+     * No internet connection or menu API is required.
+     */
 
-        if (adapter == null) return;
+    private void loadLocalMenu() {
 
-        executor.execute(() -> {
+        allDishes.clear();
+        displayedDishes.clear();
+        dishCategories.clear();
 
-            HttpURLConnection connection = null;
+        // African meals and swallow
+        addLocalDish(
+                "local_1",
+                "Amala with Ewedu and Goat Meat",
+                "Amala served with ewedu and goat meat.",
+                "amala_with_ewedu_and_goat_meat",
+                "African"
+        );
 
-            try {
+        addLocalDish(
+                "local_2",
+                "Amala with Ewedu",
+                "A traditional Nigerian swallow meal.",
+                "amarla_with_ewedu",
+                "African"
+        );
 
-                URL url = new URL(MENU_API);
+        addLocalDish(
+                "local_3",
+                "Fufu with Egusi Soup",
+                "Fufu served with rich egusi soup.",
+                "fufu_egusi_soup",
+                "African"
+        );
 
-                connection = (HttpURLConnection) url.openConnection();
-                connection.setRequestMethod("GET");
-                connection.setConnectTimeout(20000);
-                connection.setReadTimeout(20000);
-                connection.setRequestProperty(
-                        "Accept",
-                        "application/json"
-                );
+        addLocalDish(
+                "local_4",
+                "Fufu with Egusi Soup Special",
+                "A serving of fufu with egusi soup.",
+                "fufu_with_egusi_soup",
+                "African"
+        );
 
-                int responseCode = connection.getResponseCode();
+        addLocalDish(
+                "local_5",
+                "Fufu with Egusi and Dried Fish",
+                "Fufu served with egusi soup and dried fish.",
+                "fufu_with_egusi_soup_and_dried_fish",
+                "African"
+        );
 
-                if (responseCode != HttpURLConnection.HTTP_OK) {
-                    showLoadError(
-                            "Menu server returned error " + responseCode
-                    );
-                    return;
-                }
+        addLocalDish(
+                "local_6",
+                "Pounded Yam with Egusi",
+                "Pounded yam served with egusi soup.",
+                "pounded_yam_with_egusi_soup",
+                "African"
+        );
 
-                StringBuilder response = new StringBuilder();
+        addLocalDish(
+                "local_7",
+                "Pounded Yam with Egusi and Chicken",
+                "Pounded yam served with egusi and chicken.",
+                "pounded_yam_with_egusi_soup_and_chicken",
+                "African"
+        );
 
-                try (BufferedReader reader = new BufferedReader(
-                        new InputStreamReader(
-                                connection.getInputStream(),
-                                StandardCharsets.UTF_8
-                        ))) {
+        addLocalDish(
+                "local_8",
+                "Pounded Yam with Egusi and Dried Fish",
+                "Pounded yam served with egusi and dried fish.",
+                "pounded_yam_with_egusi_soup_and_dried_fish",
+                "African"
+        );
 
-                    String line;
+        addLocalDish(
+                "local_9",
+                "Pounded Yam with Egusi and Goat Meat",
+                "Pounded yam served with egusi and goat meat.",
+                "pounded_yam_with_egusi_soup_and_goat_meat",
+                "African"
+        );
 
-                    while ((line = reader.readLine()) != null) {
-                        response.append(line);
-                    }
-                }
+        addLocalDish(
+                "local_10",
+                "Pounded Yam with Dried Fish",
+                "Pounded yam served with dried fish.",
+                "pounded_yam_with_dried_fish",
+                "African"
+        );
 
-                JSONObject root =
-                        new JSONObject(response.toString());
+        addLocalDish(
+                "local_11",
+                "Pounded Yam with Chicken",
+                "Pounded yam served with chicken.",
+                "pounded_yam_chicken",
+                "African"
+        );
 
-                if (!root.optBoolean("success", false)) {
-                    showLoadError(
-                            "Unable to retrieve the restaurant menu."
-                    );
-                    return;
-                }
+        // Soups
+        addLocalDish(
+                "local_12",
+                "Egusi Soup",
+                "Traditional Nigerian egusi soup.",
+                "egusi_soup",
+                "Soups"
+        );
 
-                JSONArray items = root.optJSONArray("items");
+        addLocalDish(
+                "local_13",
+                "Egusi Soup with Assorted Meat and Fish",
+                "Egusi soup prepared with assorted meat and fish.",
+                "egusi_soup_with_assorted_meat_and_fish",
+                "Soups"
+        );
 
-                if (items == null) {
-                    showLoadError(
-                            "The menu response contains no items."
-                    );
-                    return;
-                }
+        addLocalDish(
+                "local_14",
+                "Ewedu Soup",
+                "Fresh traditional ewedu soup.",
+                "ewedu",
+                "Soups"
+        );
 
-                List<Dish> serverDishes = new ArrayList<>();
-                Map<String, String> categories = new HashMap<>();
+        addLocalDish(
+                "local_15",
+                "Assorted Meat Pepper Soup",
+                "Pepper soup prepared with assorted meat.",
+                "assorted_meat_pepper_soup",
+                "Soups"
+        );
 
-                for (int i = 0; i < items.length(); i++) {
+        addLocalDish(
+                "local_16",
+                "Goat Meat Pepper Soup",
+                "Spicy goat meat pepper soup.",
+                "goat_meat_peppersoup",
+                "Soups"
+        );
 
-                    JSONObject item = items.optJSONObject(i);
+        addLocalDish(
+                "local_17",
+                "Egusi Soup Special",
+                "A special serving of egusi soup.",
+                "egusi_soul",
+                "Soups"
+        );
 
-                    if (item == null) continue;
+        // Rice
+        addLocalDish(
+                "local_18",
+                "Rice and Egg",
+                "Rice served with egg.",
+                "rice_and_egg",
+                "Rice"
+        );
 
-                    String dishId = item.optString(
-                            "dish_id",
-                            item.optString("id", String.valueOf(i))
-                    );
+        addLocalDish(
+                "local_19",
+                "Vegetable Rice with Boiled Eggs",
+                "Vegetable rice served with boiled eggs.",
+                "vegetable_rice_with_boiled_eggs",
+                "Rice"
+        );
 
-                    String name = item.optString("name", "Dish");
+        addLocalDish(
+                "local_20",
+                "Vegetable Rice with Egg",
+                "Vegetable rice served with egg.",
+                "vegetable_rice_with_egg",
+                "Rice"
+        );
 
-                    String description =
-                            item.optString("description", "");
+        // Other existing food images.
+        // These are intentionally given neutral names because
+        // their exact dish identities have not been confirmed.
 
-                    int price = (int) item.optDouble("price", 0);
+        addLocalDish(
+                "special_1",
+                "Chef's Special 1",
+                "Ask us about today's selection.",
+                "images",
+                "Other"
+        );
 
-                    String imageUrl =
-                            item.optString("image_url", "");
+        addLocalDish(
+                "special_2",
+                "Chef's Special 2",
+                "Ask us about today's selection.",
+                "images6",
+                "Other"
+        );
 
-                    double rating =
-                            item.optDouble("rating", 4.8);
+        addLocalDish(
+                "special_3",
+                "Chef's Special 3",
+                "Ask us about today's selection.",
+                "images7",
+                "Other"
+        );
 
-                    int reviewCount =
-                            item.optInt("review_count", 0);
+        addLocalDish(
+                "special_4",
+                "Chef's Special 4",
+                "Ask us about today's selection.",
+                "images8",
+                "Other"
+        );
 
-                    int prepTime =
-                            item.optInt("prep_time", 30);
+        addLocalDish(
+                "special_5",
+                "Chef's Special 5",
+                "Ask us about today's selection.",
+                "images9",
+                "Other"
+        );
 
-                    boolean available = isAvailable(item);
+        addLocalDish(
+                "special_6",
+                "Chef's Special 6",
+                "Ask us about today's selection.",
+                "images10",
+                "Other"
+        );
 
-                    if (!available) continue;
+        addLocalDish(
+                "special_7",
+                "Chef's Special 7",
+                "Ask us about today's selection.",
+                "images11",
+                "Other"
+        );
 
-                    String category =
-                            item.optString("category", "").trim();
+        addLocalDish(
+                "special_8",
+                "Chef's Special 8",
+                "Ask us about today's selection.",
+                "images13",
+                "Other"
+        );
 
-                    Dish dish = new Dish(
-                            dishId,
-                            name,
-                            price,
-                            description,
-                            imageUrl,
-                            rating,
-                            reviewCount,
-                            prepTime,
-                            available
-                    );
+        addLocalDish(
+                "special_9",
+                "Chef's Special 9",
+                "Ask us about today's selection.",
+                "images15",
+                "Other"
+        );
 
-                    serverDishes.add(dish);
-                    categories.put(dishId, category);
-                }
+        addLocalDish(
+                "special_10",
+                "Chef's Special 10",
+                "Ask us about today's selection.",
+                "images23",
+                "Other"
+        );
 
-                if (serverDishes.isEmpty()) {
-                    showLoadError(
-                            "There are currently no available dishes."
-                    );
-                    return;
-                }
+        addLocalDish(
+                "special_11",
+                "Chef's Special 11",
+                "Ask us about today's selection.",
+                "images33",
+                "Other"
+        );
 
-                runOnUiThread(() -> {
+        addLocalDish(
+                "special_12",
+                "Chef's Special 12",
+                "Ask us about today's selection.",
+                "images189",
+                "Other"
+        );
 
-                    if (isFinishing() || isDestroyed()
-                            || adapter == null) {
-                        return;
-                    }
+        addLocalDish(
+                "special_13",
+                "Chef's Special 13",
+                "Ask us about today's selection.",
+                "images213",
+                "Other"
+        );
 
-                    allDishes.clear();
-                    allDishes.addAll(serverDishes);
+        addLocalDish(
+                "special_14",
+                "Chef's Special 14",
+                "Ask us about today's selection.",
+                "images231",
+                "Other"
+        );
 
-                    dishCategories.clear();
-                    dishCategories.putAll(categories);
+        addLocalDish(
+                "special_15",
+                "Chef's Special 15",
+                "Ask us about today's selection.",
+                "images234",
+                "Other"
+        );
 
-                    displayedDishes.clear();
-                    displayedDishes.addAll(serverDishes);
+        addLocalDish(
+                "special_16",
+                "Chef's Special 16",
+                "Ask us about today's selection.",
+                "images235",
+                "Other"
+        );
 
-                    adapter.notifyDataSetChanged();
+        addLocalDish(
+                "special_17",
+                "Chef's Special 17",
+                "Ask us about today's selection.",
+                "images289",
+                "Other"
+        );
 
-                    if (menuStatus != null) {
-                        menuStatus.setText(
-                                "MENU • " + serverDishes.size() + " DISHES"
-                        );
-                    }
-                });
+        addLocalDish(
+                "special_18",
+                "Chef's Special 18",
+                "Ask us about today's selection.",
+                "images322",
+                "Other"
+        );
 
-            } catch (Exception e) {
+        addLocalDish(
+                "special_19",
+                "Chef's Special 19",
+                "Ask us about today's selection.",
+                "images334",
+                "Other"
+        );
 
-                showLoadError(
-                        "Unable to load menu. Please check your internet connection."
-                );
+        addLocalDish(
+                "special_20",
+                "Chef's Special 20",
+                "Ask us about today's selection.",
+                "images344",
+                "Other"
+        );
 
-            } finally {
+        displayedDishes.addAll(allDishes);
 
-                if (connection != null) {
-                    connection.disconnect();
-                }
-            }
-        });
-    }
-
-    private boolean isAvailable(JSONObject item) {
-
-        Object value = item.opt("available");
-
-        if (value instanceof Boolean) {
-            return (Boolean) value;
+        if (adapter != null) {
+            adapter.notifyDataSetChanged();
         }
 
-        if (value instanceof Number) {
-            return ((Number) value).intValue() == 1;
+        if (menuStatus != null) {
+            menuStatus.setText(
+                    "OUR MENU • " + allDishes.size() + " ITEMS"
+            );
         }
 
-        if (value instanceof String) {
-
-            String text = ((String) value).trim();
-
-            return text.equals("1")
-                    || text.equalsIgnoreCase("true")
-                    || text.equalsIgnoreCase("yes");
-        }
-
-        return true;
-    }
-
-    private void showLoadError(String message) {
-
-        runOnUiThread(() -> {
-
-            if (isFinishing() || isDestroyed()) return;
-
-            allDishes.clear();
-            displayedDishes.clear();
-            dishCategories.clear();
-
-            if (adapter != null) {
-                adapter.notifyDataSetChanged();
-            }
-
+        if (allDishes.isEmpty()) {
             if (menuStatus != null) {
                 menuStatus.setText("MENU UNAVAILABLE");
             }
+        }
+    }
 
-            Toast.makeText(
-                    MenuActivity.this,
-                    message,
-                    Toast.LENGTH_LONG
-            ).show();
-        });
+    private void addLocalDish(
+            String id,
+            String name,
+            String description,
+            String drawableName,
+            String category
+    ) {
+
+        int imageResource = getResources().getIdentifier(
+                drawableName,
+                "drawable",
+                getPackageName()
+        );
+
+        // Do not add an item if its image does not exist.
+        if (imageResource == 0) {
+            android.util.Log.w(
+                    "IfeoluwaMenu",
+                    "Missing drawable: " + drawableName
+            );
+            return;
+        }
+
+        Dish dish = new Dish(
+                id,
+                name,
+                0,
+                description,
+                "drawable:" + drawableName,
+                0,
+                0,
+                30,
+                true
+        );
+
+        allDishes.add(dish);
+        dishCategories.put(id, category);
     }
 
     private void showCategory(String category) {
@@ -446,6 +616,15 @@ public class MenuActivity extends AppCompatActivity {
         }
 
         adapter.notifyDataSetChanged();
+
+        if (menuStatus != null) {
+            menuStatus.setText(
+                    category.toUpperCase(Locale.ROOT)
+                            + " • "
+                            + displayedDishes.size()
+                            + " ITEMS"
+            );
+        }
 
         if (displayedDishes.isEmpty()) {
             Toast.makeText(
@@ -479,15 +658,11 @@ public class MenuActivity extends AppCompatActivity {
 
             case "african":
                 return category.contains("african")
-                        || category.contains("local")
-                        || category.contains("swallow")
-                        || category.contains("nigerian")
                         || name.contains("amala")
                         || name.contains("ewedu")
                         || name.contains("fufu")
                         || name.contains("eba")
-                        || name.contains("pounded yam")
-                        || name.contains("suya");
+                        || name.contains("pounded yam");
 
             case "rice":
                 return category.contains("rice")
@@ -500,7 +675,6 @@ public class MenuActivity extends AppCompatActivity {
 
             case "grills":
                 return category.contains("grill")
-                        || category.contains("protein")
                         || name.contains("grill")
                         || name.contains("suya")
                         || name.contains("roast")
@@ -519,7 +693,6 @@ public class MenuActivity extends AppCompatActivity {
     private void openCart() {
 
         try {
-
             startActivity(new Intent(
                     MenuActivity.this,
                     CartActivity.class
@@ -543,7 +716,6 @@ public class MenuActivity extends AppCompatActivity {
                 + Uri.encode(message);
 
         try {
-
             startActivity(new Intent(
                     Intent.ACTION_VIEW,
                     Uri.parse(url)
@@ -557,11 +729,5 @@ public class MenuActivity extends AppCompatActivity {
                     Toast.LENGTH_LONG
             ).show();
         }
-    }
-
-    @Override
-    protected void onDestroy() {
-        super.onDestroy();
-        executor.shutdownNow();
     }
 }
