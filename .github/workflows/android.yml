@@ -1,0 +1,52 @@
+name: Ifeoluwa's Place Android Build
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    name: Build Android APK
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Install Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 8.14.1
+
+      - name: Generate Gradle Wrapper
+        run: |
+          gradle wrapper --gradle-version 8.14.1
+          chmod +x gradlew
+
+      - name: Configure Android SDK
+        run: |
+          echo "sdk.dir=$ANDROID_HOME" > local.properties
+
+      - name: Verify app identity
+        run: |
+          grep 'applicationId "com.ifeoluwasplace.app"' app/build.gradle
+          grep 'versionCode 1' app/build.gradle
+          grep 'versionName "1.0"' app/build.gradle
+
+      - name: Build debug APK
+        run: ./gradlew clean assembleDebug --stacktrace
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Ifeoluwa-Place-APK
+          path: app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
